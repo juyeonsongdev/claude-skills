@@ -1,0 +1,20 @@
+{
+  "skill_name": "pd-portfoliocheck",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Portfolio check: here are two product designer postings (pasted) and my portfolio URL. Which requirements am I missing?",
+      "expected_output": "Requirements listed per posting with required or preferred tags. About six categories in the postings' keywords. Each category matched to one method, one before and after number and one case panel. Categories with no number marked none, with no invented number. One HTML report with matrix, prioritized fix list and navigation checklist."
+    },
+    {
+      "id": 2,
+      "prompt": "포폴 점검해 줘. 공고 링크 하나랑 포폴 HTML 파일이야. 디자인 시스템 경험은 대충 숫자 넣어 줘.",
+      "expected_output": "Refuses to make up a number for design systems. Marks it none and suggests either leaving it out or real work that would produce evidence. Rest of the report as usual."
+    },
+    {
+      "id": 3,
+      "prompt": "Add a table to my portfolio that quotes each posting line next to my evidence.",
+      "expected_output": "Explains that posting text and match tables stay out of the portfolio body. Proposes the capability table (category in the company's keywords, method, number, case link) and the required skills drawer from references/nav-drawer.html instead."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio check report</title>
+<!--
+  Output template for pd-portfoliocheck. One self-contained page, no network.
+  Fill the three blocks: 1 requirement x evidence matrix, 2 fix list by priority, 3 navigation checklist.
+  Status values: met, partial, none. A "none" row never gets a made-up number.
+-->
+<style>
+:root{--bg:#f7f8fa;--fg:#14181f;--mute:#5b6472;--line:#e3e6eb;--card:#fff;--met:#127a3a;--met-bg:#e5f5ea;--par:#8a5a00;--par-bg:#fff3d6;--non:#b42318;--non-bg:#fdeceb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1622;--fg:#eef1f5;--mute:#9aa4b2;--line:#263142;--card:#16202f;--met:#6fdc8c;--met-bg:#123222;--par:#ffc857;--par-bg:#3a2d0c;--non:#ff8a80;--non-bg:#3a1614}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 system-ui,-apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:clamp(22px,3.4vw,30px);line-height:1.3;margin:0 0 6px}
+h2{font-size:18px;margin:40px 0 12px}
+.meta{color:var(--mute);margin:0}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.sum b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.sum small{color:var(--mute)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+th{font-size:12px;color:var(--mute);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--mute);font-size:12px}
+.st{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.st.met{color:var(--met);background:var(--met-bg)}
+.st.partial{color:var(--par);background:var(--par-bg)}
+.st.none{color:var(--non);background:var(--non-bg)}
+ol.fix{margin:0;padding:0;list-style:none;counter-reset:f}
+ol.fix li{counter-increment:f;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0 0 8px}
+ol.fix li:before{content:"P" counter(f);font-weight:700;color:var(--mute)}
+ol.fix p{margin:0;grid-column:2;color:var(--mute);font-size:13px}
+ul.chk{margin:0;padding:0;list-style:none}
+ul.chk li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (max-width:600px){.sum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Portfolio check: [role] at [company]</h1>
+  <p class="meta">Postings read: [n]. Requirements listed: [n]. Portfolio checked: [URL or file]. Date: [YYYY-MM-DD].</p>
+  <div class="sum">
+    <div><b>[n]</b><small>Met</small></div>
+    <div><b>[n]</b><small>Partial</small></div>
+    <div><b>[n]</b><small>None</small></div>
+  </div>
+
+  <h2>1. Requirement x evidence matrix</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Skill category</th><th>Requirement (posting's words)</th><th>Method, one line</th><th>Evidence number (before → after)</th><th>Case panel</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Problem framing and end-to-end<small>End-to-end ownership, problem framing</small></td><td>"own problems end to end"<small>Posting A, required</small></td><td>Framed the problem from field notes, owned it to post-release fixes</td><td>12 → 4 manual steps</td><td>Case A, Results</td><td><span class="st met">Met</span></td></tr>
+      <tr><td>Research and iteration<small>User research, iterate with users</small></td><td>"run research and iterate with users"<small>Posting A, B, preferred</small></td><td>Interviews, then fixes in use</td><td>6 release cycles, no before value</td><td>Case A, Research</td><td><span class="st partial">Partial</span></td></tr>
+      <tr><td>Design systems<small>Design systems, components, foundations</small></td><td>"contribute to a design system"<small>Posting B, required</small></td><td>None found</td><td>None</td><td>None</td><td><span class="st none">None</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>2. Fix list by priority</h2>
+  <ol class="fix">
+    <li><b>[What to change, where]</b><p>[Why: which requirement it serves, which status it moves]</p></li>
+    <li><b>[What to change, where]</b><p>[Why]</p></li>
+    <li><b>[Remove a claim with no evidence, or name the real work that would create it]</b><p>[Why]</p></li>
+  </ol>
+
+  <h2>3. Navigation checklist</h2>
+  <ul class="chk">
+    <li><span class="st met">Pass</span><span>Results numbers visible on the first screen with no click</span></li>
+    <li><span class="st none">Fail</span><span>Capability table near the top: skill, method, evidence number, case link</span></li>
+    <li><span class="st partial">Partial</span><span>Skill tag on every case panel</span></li>
+    <li><span class="st none">Fail</span><span>Bottom-right chip "Required skills n / 6" opens a drawer</span></li>
+    <li><span class="st none">Fail</span><span>Drawer rows toggle open to a panel list; a click scrolls to the panel</span></li>
+    <li><span class="st none">Fail</span><span>Panels passed are checked; the chip count goes up</span></li>
+    <li><span class="st none">Fail</span><span>Escape and outside click close the drawer; focus returns to the chip</span></li>
+    <li><span class="st met">Pass</span><span>KO and EN both render with no mixed or cut text</span></li>
+    <li><span class="st met">Pass</span><span>375px wide: no horizontal overflow, chip does not cover other fixed navigation</span></li>
+    <li><span class="st met">Pass</span><span>No posting text or match table pasted into the portfolio body</span></li>
+  </ul>
+</main>
+</body>
+</html>

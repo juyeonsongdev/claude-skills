@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Required skills drawer, minimal sample</title>
+<!--
+  Minimal sample of the "required skills" navigation for a product designer portfolio.
+  1. A capability table at the top: one row per required skill, with method, evidence number and a link to the first case panel.
+  2. Every case panel carries data-rq="<skill id>". The script adds a skill tag to the panel.
+  3. A fixed chip at the bottom right shows "Required skills n / 6". It opens a drawer.
+  4. Each skill row in the drawer toggles open to list its panels. Clicking a panel scrolls to it.
+  5. A panel that was at least half on screen counts as seen. A skill with one seen panel gets a check.
+  Replace SKILLS and the panels with your own. Keep the labels in your posting's words.
+-->
+<style>
+:root{--bg:#0f1622;--fg:#f2f4f7;--mute:rgba(242,244,247,.62);--line:rgba(242,244,247,.14);--card:#16202f;--acc:#c6ff3d;--acc-ink:#0f1622}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--fg:#14181f;--mute:#5b6472;--line:#e3e6eb;--card:#fff;--acc:#2f6bff;--acc-ink:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 system-ui,-apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 160px}
+.lang{position:fixed;top:12px;right:12px;z-index:70;display:flex;gap:4px}
+.lang button{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:600 12px/1 inherit;cursor:pointer}
+.lang button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.25;margin:0 0 8px}
+.lead{color:var(--mute);margin:0 0 28px}
+
+/* 1. Capability table: skill, method, evidence, case link */
+.cm{border-top:1px solid var(--line)}
+.cm-r{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr) 140px;gap:0 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.cm-h{color:var(--mute);font-size:12px}
+.cm-n{color:var(--mute);font-variant-numeric:tabular-nums}
+.cm-t b{display:block;font-weight:600}
+.cm-t small,.cm-v small{display:block;color:var(--mute);font-size:12px}
+.cm-m{margin:0}
+.cm-v b{font-size:20px;font-variant-numeric:tabular-nums}
+.cm-l{justify-self:start;padding:7px 10px;border:1px solid var(--line);border-radius:6px;color:var(--fg);text-decoration:none;font-size:13px;white-space:nowrap;cursor:pointer;background:none}
+.cm-l:hover,.cm-l:focus-visible{border-color:var(--acc);color:var(--acc)}
+@media (max-width:860px){.cm-h{display:none}.cm-r{grid-template-columns:28px minmax(0,1fr);row-gap:8px}.cm-m,.cm-v,.cm-l{grid-column:2}}
+
+/* Case panels */
+.case{margin-top:56px}
+.case h2{font-size:22px;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin:0 0 16px;min-height:44vh;scroll-margin-top:24px}
+.panel h3{margin:0 0 8px;font-size:18px}
+.panel p{margin:0;color:var(--mute)}
+.res{display:flex;flex-wrap:wrap;gap:24px;margin:12px 0 0}
+.res b{font-size:28px;font-variant-numeric:tabular-nums}
+.res small{display:block;color:var(--mute);font-size:12px}
+
+/* 2. Skill tag on each panel */
+.rq-tg{display:inline-flex;align-items:center;gap:6px;margin:0 6px 14px 0;padding:4px 9px;border:1px solid var(--acc);border-radius:6px;color:var(--acc);font-size:12px;line-height:1.2}
+.rq-tg.ok:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+
+/* 3. Chip */
+.rq-pill{position:fixed;right:24px;bottom:28px;z-index:60;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--acc);background:var(--card);color:var(--fg);font:600 14px/1 inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.rq-pill b{color:var(--acc);font-variant-numeric:tabular-nums}
+
+/* 4. Drawer */
+.rq-dr{position:fixed;right:24px;bottom:88px;z-index:61;width:min(360px,calc(100vw - 32px));max-height:calc(100svh - 120px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s,transform .18s}
+.rq-dr.op{opacity:1;transform:none;pointer-events:auto}
+.rq-dr h3{margin:0;font-size:16px}
+.rq-dr>p{margin:6px 0 12px;color:var(--mute);font-size:13px;line-height:1.5}
+.rq-dr .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;background:none;color:var(--mute);font-size:20px;cursor:pointer;border-radius:6px}
+.rq-dr ul,.rq-dr ol{list-style:none;margin:0;padding:0}
+.rq-dr>ul>li{border-top:1px solid var(--line)}
+.rq-dr .rh{width:100%;display:grid;grid-template-columns:18px minmax(0,1fr) auto 14px;gap:10px;align-items:center;padding:12px 2px;border:0;background:none;color:var(--fg);text-align:left;cursor:pointer;font:500 14px/1.35 inherit}
+.rq-dr .rh i{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--mute);position:relative}
+.rq-dr li.ok .rh i{background:var(--acc);border-color:var(--acc)}
+.rq-dr li.ok .rh i:after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--acc-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rq-dr .rh small{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.rq-dr .rh u{width:8px;height:8px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.rq-dr li.open .rh u{transform:rotate(-135deg) translate(-2px,-2px)}
+.rq-dr .rs{margin:0 0 10px;padding:0 0 0 28px}
+.rq-dr .rs button{width:100%;display:grid;grid-template-columns:8px minmax(0,1fr);gap:10px;align-items:center;padding:7px 8px;border:0;border-radius:6px;background:none;color:var(--fg);text-align:left;cursor:pointer;font:400 13px/1.35 inherit}
+.rq-dr .rs button:hover{background:var(--line)}
+.rq-dr .rs b{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mute)}
+.rq-dr .rs .sn b{background:var(--acc);box-shadow:none}
+@media (max-width:860px){.rq-pill{right:16px;bottom:20px;height:44px}.rq-dr{right:16px;bottom:72px}}
+@media print{.rq-pill,.rq-dr,.lang{display:none}}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ko" aria-pressed="false">KO</button></div>
+<main>
+  <h1 data-ko="업무 역량" data-en="How I work">How I work</h1>
+  <p class="lead" data-ko="요구 역량마다 방법, 근거 숫자, 근거가 있는 케이스 패널을 붙였습니다." data-en="Each required skill has a method, an evidence number and the case panel where the evidence lives.">Each required skill has a method, an evidence number and the case panel where the evidence lives.</p>
+
+  <!-- 1. Capability table. Row order = SKILLS order. Evidence numbers must be real before and after values. -->
+  <div class="cm" role="table" aria-label="Required skills and evidence">
+    <div class="cm-r cm-h" role="row"><span role="columnheader">#</span><span role="columnheader" data-ko="요구 역량" data-en="Skill">Skill</span><span role="columnheader" data-ko="방법" data-en="Method">Method</span><span role="columnheader" data-ko="근거" data-en="Evidence">Evidence</span><span role="columnheader" data-ko="케이스" data-en="Case">Case</span></div>
+    <!-- rows are filled by the script from SKILLS -->
+  </div>
+
+  <section class="case" aria-labelledby="c1">
+    <h2 id="c1" data-ko="케이스 A" data-en="Case A">Case A</h2>
+    <div class="panel" data-rq="e2e"><h3 data-ko="결과" data-en="Results">Results</h3><div class="res"><div><b>12 → 4</b><small data-ko="수작업 단계 수" data-en="Manual steps">Manual steps</small></div><div><b>45 → 8</b><small data-ko="발주 클릭 수" data-en="Clicks per order">Clicks per order</small></div></div></div>
+    <div class="panel" data-rq="research"><h3 data-ko="리서치" data-en="Research">Research</h3><p data-ko="담당자 인터뷰 3회, 첫 배포 뒤 반영 주기 6회" data-en="3 operator interviews, 6 release cycles after launch">3 operator interviews, 6 release cycles after launch</p></div>
+    <div class="panel" data-rq="ia"><h3 data-ko="IA" data-en="Information architecture">Information architecture</h3><p data-ko="화면 20개를 9개로" data-en="20 screens down to 9">20 screens down to 9</p></div>
+    <div class="panel" data-rq="tradeoffs"><h3 data-ko="버린 안과 이유" data-en="Options I dropped">Options I dropped</h3><p data-ko="모달 대신 사이드 패널, 이유 한 줄" data-en="Side panel over modal, with one reason">Side panel over modal, with one reason</p></div>
+  </section>
+
+  <section class="case" aria-labelledby="c2">
+    <h2 id="c2" data-ko="케이스 B" data-en="Case B">Case B</h2>
+    <div class="panel" data-rq="ds"><h3 data-ko="디자인 시스템 Foundation" data-en="Design system foundations">Design system foundations</h3><p data-ko="토큰 17개, 컴포넌트 12개" data-en="17 tokens, 12 components">17 tokens, 12 components</p></div>
+    <div class="panel" data-rq="state"><h3 data-ko="UI 상태" data-en="UI states">UI states</h3><p data-ko="빈 상태, 로딩, 오류, 부분 실패 4종" data-en="Empty, loading, error and partial failure">Empty, loading, error and partial failure</p></div>
+    <div class="panel" data-rq="ds state"><h3 data-ko="컴포넌트 베리언트" data-en="Component variants">Component variants</h3><p data-ko="한 패널이 두 역량에 걸리면 data-rq 에 둘 다 적습니다" data-en="A panel can carry two skills: list both in data-rq">A panel can carry two skills: list both in data-rq</p></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  /* Edit here. id = value used in data-rq. ko/en = label in the posting's own words. method, ev, evNote = table row. */
+  var SKILLS=[
+    {id:"e2e",ko:"문제 정의와 End-to-end",en:"Problem framing and end-to-end ownership",sub:"End-to-end ownership, problem framing",m:{ko:"문제 정의부터 릴리스 후 개선까지 맡습니다",en:"I own the work from problem framing to post-release fixes"},ev:"12 → 4",evNote:{ko:"수작업 단계 수",en:"Manual steps"}},
+    {id:"research",ko:"리서치와 반복 검증",en:"Research and iteration",sub:"User research, iterate with users",m:{ko:"담당자 인터뷰로 규칙을 확정하고 쓰는 화면에서 고칩니다",en:"I confirm rules in operator interviews and fix screens in use"},ev:"6",evNote:{ko:"첫 배포 뒤 반영 주기",en:"Release cycles after launch"}},
+    {id:"ia",ko:"IA와 복잡한 업무 도구",en:"IA for data-heavy tools",sub:"Information architecture, data-heavy workflows",m:{ko:"채널을 1뎁스로, 처리 단계를 2뎁스로 나눕니다",en:"Channels at depth 1, process steps at depth 2"},ev:"20 → 9",evNote:{ko:"화면 수",en:"Screens"}},
+    {id:"ds",ko:"디자인 시스템",en:"Design systems",sub:"Design systems, components, foundations",m:{ko:"화면보다 토큰과 화면 규칙을 먼저 정의합니다",en:"I define tokens and screen rules before screens"},ev:"17",evNote:{ko:"토큰 수",en:"Tokens"}},
+    {id:"state",ko:"Interaction과 상태 설계",en:"Interaction and UI states",sub:"Interaction craft, edge cases, UI state",m:{ko:"되돌릴 수 없는 액션은 확인 단계를 둡니다",en:"Irreversible actions get a confirm step"},ev:"4",evNote:{ko:"상태 종류",en:"State types"}},
+    {id:"tradeoffs",ko:"결정 근거와 협업",en:"Tradeoffs and alignment",sub:"Tradeoffs, cross-functional alignment",m:{ko:"결정마다 버린 안과 이유를 남깁니다",en:"Every decision records the dropped option and why"},ev:"9",evNote:{ko:"기록한 결정 수",en:"Decisions logged"}}
+  ];
+  var T={ko:{chip:"요구 역량",title:"요구 역량 확인",help:"패널을 지나가면 체크됩니다. 역량을 누르면 패널 목차가 열리고, 패널을 누르면 그 화면으로 갑니다.",close:"닫기"},
+         en:{chip:"Required skills",title:"Check required skills",help:"Panels you pass get checked. Open a skill to list its panels, then click one to jump there.",close:"Close"}};
+  var lang="en",STORE="pf-rq";
+
+  var panels=[].slice.call(document.querySelectorAll("[data-rq]"));
+  var n=0;panels.forEach(function(p){if(!p.id)p.id="rqp"+(++n)});
+  SKILLS.forEach(function(s){s.panels=panels.filter(function(p){return p.dataset.rq.split(/\s+/).indexOf(s.id)>-1})});
+
+  /* 2. Tags on panels */
+  panels.forEach(function(p){p._tags=[];p.dataset.rq.split(/\s+/).reverse().forEach(function(id){var s=SKILLS.filter(function(x){return x.id===id})[0];if(!s)return;var t=document.createElement("p");t.className="rq-tg";t._s=s;p.insertBefore(t,p.firstChild);p._tags.push(t)})});
+
+  /* 1. Table rows */
+  var cm=document.querySelector(".cm");
+  SKILLS.forEach(function(s,i){var r=document.createElement("div");r.className="cm-r";r.setAttribute("role","row");
+    r.innerHTML='<span class="cm-n" role="cell">'+String(i+1).padStart(2,"0")+'</span><div class="cm-t" role="cell"><b></b><small></small></div><p class="cm-m" role="cell"></p><div class="cm-v" role="cell"><b></b><small></small></div><span role="cell"><button type="button" class="cm-l"></button></span>';
+    r.querySelector(".cm-l").addEventListener("click",function(){if(s.panels[0])go(s.panels[0])});s.row=r;cm.appendChild(r)});
+
+  /* 3 and 4. Chip and drawer */
+  var pill=document.createElement("button");pill.type="button";pill.className="rq-pill";pill.setAttribute("aria-expanded","false");pill.setAttribute("aria-controls","rq-dr");pill.innerHTML="<span></span><b></b>";
+  var dr=document.createElement("div");dr.className="rq-dr";dr.id="rq-dr";dr.setAttribute("role","dialog");
+  dr.innerHTML='<button type="button" class="x">×</button><h3></h3><p></p><ul></ul>';
+  var ul=dr.querySelector("ul");
+  SKILLS.forEach(function(s,i){var li=document.createElement("li"),sid="rq-s"+i;
+    li.innerHTML='<button type="button" class="rh" aria-expanded="false" aria-controls="'+sid+'"><i aria-hidden="true"></i><span></span><small></small><u aria-hidden="true"></u></button><ol class="rs" id="'+sid+'" hidden></ol>';
+    var hb=li.querySelector(".rh"),ol=li.querySelector("ol");
+    s.panels.forEach(function(p){var it=document.createElement("li"),b=document.createElement("button");b.type="button";b.innerHTML="<b></b><span></span>";b._p=p;
+      b.addEventListener("click",function(){go(p);tog(false)});it.appendChild(b);ol.appendChild(it)});
+    hb.addEventListener("click",function(){var o=hb.getAttribute("aria-expanded")!=="true";hb.setAttribute("aria-expanded",String(o));ol.hidden=!o;li.classList.toggle("open",o)});
+    s.li=li;ul.appendChild(li)});
+  document.body.appendChild(dr);document.body.appendChild(pill);
+
+  function tog(v){v=v===undefined?!dr.classList.contains("op"):v;dr.classList.toggle("op",v);pill.setAttribute("aria-expanded",String(v));if(v){var f=dr.querySelector(".rh");if(f)f.focus()}}
+  pill.addEventListener("click",function(){tog()});
+  dr.querySelector(".x").addEventListener("click",function(){tog(false);pill.focus()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dr.classList.contains("op")){tog(false);pill.focus()}});
+  document.addEventListener("click",function(e){if(dr.classList.contains("op")&&!dr.contains(e.target)&&!pill.contains(e.target))tog(false)});
+  function go(p){p.scrollIntoView({behavior:"smooth",block:"start"});p.setAttribute("tabindex","-1");setTimeout(function(){p.focus({preventScroll:true})},400)}
+
+  /* 5. Seen state: a panel at least half on screen */
+  var seen={};try{seen=JSON.parse(sessionStorage.getItem(STORE)||"{}")}catch(e){}
+  function mark(p){if(seen[p.id])return;seen[p.id]=1;try{sessionStorage.setItem(STORE,JSON.stringify(seen))}catch(e){}paint()}
+  if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target)})},{threshold:.5});panels.forEach(function(p){io.observe(p)})}
+
+  function label(p){var h=p.querySelector("h3");return h?h.textContent:p.id}
+  function paint(){var L=T[lang],done=0;
+    SKILLS.forEach(function(s){var k=s.panels.filter(function(p){return seen[p.id]}).length;if(k)done++;
+      s.li.classList.toggle("ok",k>0);s.li.querySelector(".rh span").textContent=s[lang];s.li.querySelector(".rh small").textContent=k+"/"+s.panels.length;
+      [].forEach.call(s.li.querySelectorAll(".rs button"),function(b){b.querySelector("span").textContent=label(b._p);b.classList.toggle("sn",!!seen[b._p.id])});
+      s.row.querySelector(".cm-t b").textContent=s[lang];s.row.querySelector(".cm-t small").textContent=s.sub;s.row.querySelector(".cm-m").textContent=s.m[lang];
+      s.row.querySelector(".cm-v b").textContent=s.ev;s.row.querySelector(".cm-v small").textContent=s.evNote[lang];
+      s.row.querySelector(".cm-l").textContent=s.panels[0]?label(s.panels[0]):"-"});
+    panels.forEach(function(p){p._tags.forEach(function(t){t.textContent=t._s[lang];t.classList.toggle("ok",!!seen[p.id])})});
+    pill.querySelector("span").textContent=L.chip;pill.querySelector("b").textContent=done+" / "+SKILLS.length;
+    dr.setAttribute("aria-label",L.title);dr.querySelector("h3").textContent=L.title;dr.querySelector(":scope>p").textContent=L.help;dr.querySelector(".x").setAttribute("aria-label",L.close)}
+
+  /* KO and EN. Every visible string has both, so a switch never leaves mixed text. */
+  function setLang(l){lang=l;document.documentElement.lang=l;
+    [].forEach.call(document.querySelectorAll("[data-ko]"),function(el){el.textContent=el.dataset[l]});
+    [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});paint()}
+  [].forEach.call(document.querySelectorAll(".lang button"),function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
+  setLang("en");
+})();
+</script>
+</body>
+</html>

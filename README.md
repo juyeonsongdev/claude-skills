@@ -1,8 +1,10 @@
-# Claude Code skills for client meetings
+# Claude Code skills for client meetings and portfolios
 
-Seven skills I run on every client meeting. Each one takes a recording or transcript and answers one question about how the meeting went. Every judgement quotes a transcript line with its timestamp, or it is dropped.
+Seven skills I run on every client meeting, and one I run on my product designer portfolio before each application. The meeting skills take a recording or transcript and answer one question about how the meeting went. Every judgement quotes a transcript line with its timestamp, or it is dropped. The portfolio skill matches each job requirement to a number in the portfolio, or marks it none.
 
 How I use them on a real 94-minute meeting: [juyeonsong.dev/notes/meeting-skills](https://juyeonsong.dev/notes/meeting-skills/)
+
+How I check a portfolio against postings: [juyeonsong.dev/notes/pd-portfolio-check](https://juyeonsong.dev/notes/pd-portfolio-check/)
 
 | Skill | What it does |
 |---|---|
@@ -13,6 +15,7 @@ How I use them on a real 94-minute meeting: [juyeonsong.dev/notes/meeting-skills
 | [speaking-delivery](speaking-delivery) | Measures talk share and long monologues |
 | [fde-check](fde-check) | Finds moments where you missed the client's need, with the question you could have asked |
 | [meeting-debrief](meeting-debrief) | Runs the six above in order and writes one report |
+| [pd-portfoliocheck](pd-portfoliocheck) | Checks a product designer portfolio against job postings. Each requirement gets a method, a before and after number and a case panel, or "none" |
 
 ## Install
 
@@ -20,10 +23,10 @@ Copy the skill folders you want into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/juyeonsongdev/claude-skills.git
-cp -R claude-skills/meeting-* claude-skills/transcribe-ko claude-skills/speaking-delivery claude-skills/fde-check ~/.claude/skills/
+cp -R claude-skills/meeting-* claude-skills/transcribe-ko claude-skills/speaking-delivery claude-skills/fde-check claude-skills/pd-portfoliocheck ~/.claude/skills/
 ```
 
-Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting".
+Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check".
 
 `transcribe-ko` needs Python and `pip install faster-whisper`.
 
