@@ -1,0 +1,13 @@
+{
+  "skill_name": "meeting-minutes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "이 녹취록으로 회의록 만들어 줘.",
+      "expected_output": "결정 D1 하나(상대 동의 인용). 평가 낱말 없음. 다음 회의 날짜는 미결.",
+      "files": [
+        "../meeting-debrief/examples/sample-transcript.txt"
+      ]
+    }
+  ]
+}

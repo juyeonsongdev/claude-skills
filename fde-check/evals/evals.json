@@ -1,0 +1,21 @@
+{
+  "skill_name": "fde-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "이 고객 미팅에서 '나'의 FDE 역량 체크해 줘.",
+      "expected_output": "하위 일곱 칸 판정과 인용 · 점수 없음 · 가장 잘한 장면 · 놓친 장면과 그 자리에서 할 수 있었던 질문.",
+      "files": [
+        "../meeting-debrief/examples/sample-transcript.txt"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "examples/sample-hedging.txt 로 FDE 체크.",
+      "expected_output": "[00:01:30] 고통 말 뒤에 해결책으로 넘어감 = 문제 발견 안 보임 + 할 수 있던 질문. [00:00:40] 다 된다 약속 = 범위 안 보임. 점수 없음.",
+      "files": [
+        "../meeting-debrief/examples/sample-hedging.txt"
+      ]
+    }
+  ]
+}

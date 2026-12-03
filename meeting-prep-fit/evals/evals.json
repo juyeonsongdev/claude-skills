@@ -1,0 +1,19 @@
+{
+  "skill_name": "meeting-prep-fit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "내일 고객 미팅 준비해 줘. 주문 흐름을 듣고 시범 거래처를 정하려고 해.",
+      "expected_output": "끝날 때 정할 것 셋 이하 · 예상 질문 · 가정 · 정할 것을 앞에 둔 순서.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "준비 자료 없이 이 녹취록으로 준비와 실제 비교해 줘.",
+      "expected_output": "「사전 자료 없음」 한 줄과 다음에 적어 둘 것. 예측을 지어내지 않음.",
+      "files": [
+        "../meeting-debrief/examples/sample-transcript.txt"
+      ]
+    }
+  ]
+}

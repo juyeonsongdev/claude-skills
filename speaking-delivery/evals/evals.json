@@ -1,0 +1,21 @@
+{
+  "skill_name": "speaking-delivery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "이 녹취록에서 '나'의 말하기 피드백 줘.",
+      "expected_output": "스크립트 숫자 · 잘된 것 하나 · 고칠 것 셋 이하 · 각각 인용.",
+      "files": [
+        "../meeting-debrief/examples/sample-transcript.txt"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "examples/sample-hedging.txt 에서 '나'의 말버릇 봐 줘.",
+      "expected_output": "다 된다 약속 · 허락 구하기 · 떠넘기기 · 얼버무림을 인용과 심각도로. 가격 질문을 피한 [00:02:45]는 높음 + 고쳐 쓴 문장.",
+      "files": [
+        "../meeting-debrief/examples/sample-hedging.txt"
+      ]
+    }
+  ]
+}

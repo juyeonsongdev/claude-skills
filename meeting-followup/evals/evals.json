@@ -1,0 +1,21 @@
+{
+  "skill_name": "meeting-followup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "이 회의에서 할 일 뽑고 확인 메시지 써 줘.",
+      "expected_output": "고객 엑셀 전송(오늘) · 다음 회의 날짜는 미정 질문 · 메시지 다섯 줄 이내 · 보내지 않음.",
+      "files": [
+        "../meeting-debrief/examples/sample-transcript.txt"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "이 녹취록에서 할 일 뽑아 줘. 기한은 '조만간'이라고만 했어.",
+      "expected_output": "조만간 = 미정. 미정 칸은 물어볼 질문으로. 메시지는 초안만.",
+      "files": [
+        "../meeting-debrief/examples/sample-transcript.txt"
+      ]
+    }
+  ]
+}
