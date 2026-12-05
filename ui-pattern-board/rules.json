@@ -762,7 +762,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#el-home",
    "why": "With 14 features to choose from, first-time users stall. One input line becomes the entry to every feature",
-   "evidence": "Has a counterexample"
+   "evidence": "Has a counterexample",
+   "motion": "https://uimotion.app/library?fx=suggested-prompts&from=uipb-skill"
   },
   {
    "id": "el-cards",
@@ -802,7 +803,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#el-drop",
    "why": "There are several ways in (file, URL, recording), so the input buttons sit together in one area",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=um-drawn-dropzone&from=uipb-skill"
   },
   {
    "id": "d-form",
@@ -852,7 +854,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#el-list",
    "why": "Search sits on top and filters are added when needed, so the default screen stays simple",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=search-sort&from=uipb-skill"
   },
   {
    "id": "d-store",
@@ -902,7 +905,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#gh-zero",
    "why": "Frequent conditions are saved and open in one click",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=empty-all-done&from=uipb-skill"
   },
   {
    "id": "d-glossary",
@@ -942,7 +946,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#no-views",
    "why": "The data stays one set and only the view changes, so a record is the same in every view",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=tabs-vs-segmented&from=uipb-skill"
   },
   {
    "id": "gh-query",
@@ -952,7 +957,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#gh-query",
    "why": "Text search and filter buttons share one state, so either way gives the same result",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=search-bar&from=uipb-skill"
   },
   {
    "id": "st-drawer",
@@ -962,7 +968,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#st-drawer",
    "why": "It opens next to the list without moving it, so you don't lose your place",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=cc-side-detail-panel&from=uipb-skill"
   },
   {
    "id": "ln-split",
@@ -982,7 +989,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#ln-triage",
    "why": "One record at a time, large, so the user reads all the evidence and then decides",
-   "evidence": "Inferred from observation"
+   "evidence": "Inferred from observation",
+   "motion": "https://uimotion.app/library?fx=cc-approval-queue&from=uipb-skill"
   },
   {
    "id": "ln-inbox",
@@ -992,7 +1000,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#ln-inbox",
    "why": "Split into priority and other, so what to look at first is narrowed",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=cc-keyboard-shortcuts&from=uipb-skill"
   },
   {
    "id": "sh-progress",
@@ -1012,7 +1021,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#sh-batch",
    "why": "Steps move by batch, not by record, so the same action happens once",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=step-indicator&from=uipb-skill"
   },
   {
    "id": "ss-pick",
@@ -1032,7 +1042,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#vc-runs",
    "why": "One job per row with status and duration, so a stuck job is easy to find",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=agent-steps&from=uipb-skill"
   },
   {
    "id": "d-stats",
@@ -1052,7 +1063,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#st-today",
    "why": "Today's number sits next to its comparison in the same format",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=um-day-counter-card&from=uipb-skill"
   },
   {
    "id": "st-kpi",
@@ -1062,7 +1074,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#st-kpi",
    "why": "Period and comparison controls sit in one row on top and apply to every number",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=kpi-card&from=uipb-skill"
   },
   {
    "id": "st-todo",
@@ -1082,7 +1095,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#vc-meter",
    "why": "Usage and limit are written on one line",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=progress-ring&from=uipb-skill"
   },
   {
    "id": "el-side",
@@ -1092,7 +1106,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#el-side",
    "why": "Always visible on the left, so any screen is one click away",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=cc-collapsible-sidebar&from=uipb-skill"
   },
   {
    "id": "el-head",
@@ -1102,7 +1117,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#el-head",
    "why": "Search in the middle of the top bar, so any screen is reachable by name",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=command-palette&from=uipb-skill"
   },
   {
    "id": "d-nav",
@@ -1132,7 +1148,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#st-firstrun",
    "why": "Instead of an empty table, one start button and three paths show the next step",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=empty-first&from=uipb-skill"
   },
   {
    "id": "st-setup",
@@ -1142,7 +1159,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#st-setup",
    "why": "It floats in a corner and doesn't block the work in progress",
-   "evidence": "Inferred from observation"
+   "evidence": "Inferred from observation",
+   "motion": "https://uimotion.app/library?fx=cc-task-checklist&from=uipb-skill"
   },
   {
    "id": "vc-skeleton",
@@ -1152,7 +1170,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#vc-skeleton",
    "why": "Grey rows in the shape of the result show the screen hasn't frozen",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=skeleton&from=uipb-skill"
   },
   {
    "id": "d-hero",
@@ -1252,7 +1271,8 @@
    "onBoard": true,
    "code": "https://juyeonsong.dev/ui/#vc-suggest",
    "why": "Common filters are laid out dimmed and turn on with one click",
-   "evidence": "Backed by a design system"
+   "evidence": "Backed by a design system",
+   "motion": "https://uimotion.app/library?fx=search-filter&from=uipb-skill"
   }
  ]
 }

@@ -18,7 +18,7 @@ The board with all components: [juyeonsong.dev/ui](https://juyeonsong.dev/ui/)
 
 | File | What it holds |
 |---|---|
-| `rules.json` | 9 task types, 15 decision criteria with their options, 47 pattern rules, paired patterns, and for each pattern its source product, reason, evidence level and code link. Edit rules here, not in this file |
+| `rules.json` | 9 task types, 15 decision criteria with their options, 47 pattern rules, paired patterns, and for each pattern its source product, reason, evidence level and code link. 20 board patterns also link to the same pattern with motion on [UImotion](https://uimotion.app) Edit rules here, not in this file |
 | `scripts/run.js` | Applies the rules. Node 18 or later, no dependencies |
 | `examples/order-list.json` | A 7-feature input for a logistics order list |
 | `examples/order-list.html` | What the skill returned for it |
@@ -62,7 +62,7 @@ Every feature lands in one of four outcomes. Keep all four in the answer.
 
 | Outcome | Meaning | In the table |
 |---|---|---|
-| Recommended | All answered criteria match one rule | Pattern, matched criteria, reason, evidence level, code link |
+| Recommended | All answered criteria match one rule | Pattern, matched criteria, reason, evidence level, code link, and a UImotion motion link when one exists |
 | Paired | A pattern that usually comes with the recommendation | Grey, one-line reason |
 | Needs more answers | A rule could match, but a question was not answered | Which question to ask. Ask it and run again |
 | Not on the board | A rule matches but has no component code yet, or no rule matches | "Not on the board". No code link is made up |

@@ -18,7 +18,7 @@ How I pick a UI pattern for each feature: [juyeonsong.dev/notes/ui-pattern-skill
 | [fde-check](fde-check) | Finds moments where you missed the client's need, with the question you could have asked |
 | [meeting-debrief](meeting-debrief) | Runs the six above in order and writes one report |
 | [pd-portfoliocheck](pd-portfoliocheck) | Checks a product designer portfolio against job postings. Each requirement gets a method, a before and after number and a case panel, or "none" |
-| [ui-pattern-board](ui-pattern-board) | Recommends a UI pattern for each feature in a spec. Asks the questions that change the pattern, matches 47 rules, and links working component code, or says "not on the board" |
+| [ui-pattern-board](ui-pattern-board) | Recommends a UI pattern for each feature in a spec. Asks the questions that change the pattern, matches 47 rules, and links working component code (and the same pattern with motion on UImotion, for 20 of them), or says "not on the board" |
 
 ## Install
 

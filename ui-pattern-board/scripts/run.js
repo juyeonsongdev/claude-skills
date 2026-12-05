@@ -26,7 +26,7 @@ function load() {
 const dot = s => String(s == null ? "" : s);
 function pat(D, id) {
   const p = D.part[id] || { name: id, source: "", onBoard: false, code: "" };
-  return { id, name: p.name, svc: p.source, onBoard: p.onBoard, url: p.code };
+  return { id, name: p.name, svc: p.source, onBoard: p.onBoard, url: p.code, motion: p.motion || "" };
 }
 function hit(cond, ans) { const m = [], miss = [], open = []; for (const k in cond) { if (!ans[k]) open.push(k); else if (cond[k].indexOf(ans[k]) >= 0) m.push(k); else miss.push(k); } return { m, miss, open }; }
 function match(D, ans) {
@@ -101,7 +101,8 @@ function html(res) {
   const table = rows.map(r => {
     const cell = (list, main) => list.length ? list.map(p => '<li class="' + (main ? "" : "sub") + '"><b>' + esc(p.name) + '</b><span class="svc">' + esc(p.svc) + '</span>' +
       (main ? '<span class="why">' + esc(p.why.join(", ")) + (p.reason ? ". " + esc(p.reason) : "") + '</span><span class="ev">Evidence: ' + esc(p.ev) + '</span>' : '<span class="why">Paired pattern. ' + esc(p.why.join(", ")) + '</span>') +
-      (p.onBoard ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Open component code</a>' : '<em class="nob">Not on the board</em>') + '</li>').join("") : "";
+      (p.onBoard ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">Open component code</a>' : '<em class="nob">Not on the board</em>') +
+      (p.motion ? '<a class="mo" href="' + esc(p.motion) + '" target="_blank" rel="noopener">Same pattern with motion, on UImotion</a>' : '') + '</li>').join("") : "";
     const main = r.ok.length ? cell(r.ok, true) : '<li class="nob"><b>Not on the board</b><span class="why">No rule matches these answers.</span></li>';
     const past = (r.past || []).map(c => '<li class="sub"><span class="why">Past decision (' + esc(c.project) + ', ' + esc(c.date) + '): ' + esc(c.recommended.map(i => (rows.flatMap(x => x.ok).find(p => p.id === i) || { name: i }).name).join(", ")) + ' was recommended, ' + esc(c.chosen.name) + ' was shipped. ' + esc(c.reason) + '</span></li>').join("");
     const more = r.more.length ? '<li class="sub"><span class="why">Needs more answers: ' + esc(r.more.map(m => m.name + "(" + m.need.join(", ") + ")").join(", ")) + '</span></li>' : "";
