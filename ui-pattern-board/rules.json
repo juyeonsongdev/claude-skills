@@ -1,0 +1,1258 @@
+{
+ "version": "2026-12-06",
+ "board": "https://juyeonsong.dev/ui/",
+ "tasks": [
+  {
+   "id": "intro",
+   "name": "Intro",
+   "ask": [
+    "ikind"
+   ]
+  },
+  {
+   "id": "convert",
+   "name": "Conversion",
+   "ask": [
+    "price",
+    "plans",
+    "intent"
+   ]
+  },
+  {
+   "id": "first",
+   "name": "First run",
+   "ask": [
+    "fkind"
+   ]
+  },
+  {
+   "id": "gen",
+   "name": "Generate",
+   "ask": [
+    "intent",
+    "len",
+    "opts",
+    "time"
+   ]
+  },
+  {
+   "id": "job",
+   "name": "Batch job",
+   "ask": [
+    "jkind"
+   ]
+  },
+  {
+   "id": "list",
+   "name": "List",
+   "ask": [
+    "act",
+    "axes",
+    "expert"
+   ]
+  },
+  {
+   "id": "detail",
+   "name": "Detail",
+   "ask": [
+    "dflow",
+    "expert"
+   ]
+  },
+  {
+   "id": "metric",
+   "name": "Metrics",
+   "ask": [
+    "mkind"
+   ]
+  },
+  {
+   "id": "nav",
+   "name": "Navigation",
+   "ask": [
+    "nkind"
+   ]
+  }
+ ],
+ "questions": {
+  "intent": {
+   "name": "How clear the goal is",
+   "options": {
+    "goal": "Knows the goal",
+    "explore": "Exploring",
+    "open": "Undecided"
+   }
+  },
+  "len": {
+   "name": "Input type",
+   "options": {
+    "short": "Short text",
+    "long": "Long text",
+    "file": "File, recording or URL",
+    "mode": "Choose a mode"
+   }
+  },
+  "opts": {
+   "name": "Number of options",
+   "options": {
+    "o0": "0",
+    "o3": "1 to 3",
+    "o5": "4 to 5",
+    "o6": "6 or more"
+   }
+  },
+  "time": {
+   "name": "Response time",
+   "options": {
+    "sec": "A few seconds",
+    "async": "Runs in the background"
+   }
+  },
+  "price": {
+   "name": "Price",
+   "options": {
+    "open": "Public",
+    "closed": "Private (quote)"
+   }
+  },
+  "plans": {
+   "name": "Products or plans",
+   "options": {
+    "one": "1",
+    "few": "2 to 3"
+   }
+  },
+  "act": {
+   "name": "List action",
+   "options": {
+    "find": "Find one",
+    "narrow": "Narrow by filter",
+    "bulk": "Bulk action",
+    "group": "Add to a group",
+    "exp": "Export",
+    "clear": "Clear the queue",
+    "lookup": "Look up a term"
+   }
+  },
+  "axes": {
+   "name": "Dimensions",
+   "options": {
+    "one": "One",
+    "nest": "Two, nested",
+    "cross": "Two, crossed",
+    "fmt": "Same data, different views"
+   }
+  },
+  "expert": {
+   "name": "Usage frequency",
+   "options": {
+    "novice": "Occasional",
+    "power": "Daily, trained"
+   }
+  },
+  "dflow": {
+   "name": "After the detail",
+   "options": {
+    "back": "Back to the list",
+    "next": "Move to the next record",
+    "decide": "Decide on each record"
+   }
+  },
+  "jkind": {
+   "name": "Job type",
+   "options": {
+    "progress": "Progress and failures",
+    "steps": "Repeat fixed steps",
+    "confirm": "Preview before running",
+    "status": "Status of many jobs"
+   }
+  },
+  "mkind": {
+   "name": "Metric purpose",
+   "options": {
+    "trust": "Proof (marketing)",
+    "today": "Today against a baseline",
+    "overview": "Overview by period",
+    "action": "Pick what needs action",
+    "limit": "Usage against a limit"
+   }
+  },
+  "nkind": {
+   "name": "Screen structure",
+   "options": {
+    "many": "10+ screens (product)",
+    "find": "Jump by name",
+    "site": "8 or fewer sections (site)",
+    "phone": "Narrow screen"
+   }
+  },
+  "fkind": {
+   "name": "Situation",
+   "options": {
+    "empty": "No data yet",
+    "setup": "Setup steps left",
+    "wait": "Loading"
+   }
+  },
+  "ikind": {
+   "name": "Message",
+   "options": {
+    "promise": "What this is",
+    "clients": "Clients",
+    "services": "Each service",
+    "cases": "Past work",
+    "process": "How we work",
+    "how": "How it works",
+    "demo": "The product at work"
+   }
+  }
+ },
+ "rules": {
+  "el-home": [
+   {
+    "intent": [
+     "open"
+    ]
+   }
+  ],
+  "el-cards": [
+   {
+    "len": [
+     "mode"
+    ]
+   }
+  ],
+  "el-prompt": [
+   {
+    "intent": [
+     "goal",
+     "explore"
+    ],
+    "len": [
+     "short"
+    ],
+    "opts": [
+     "o3",
+     "o5"
+    ]
+   }
+  ],
+  "el-editor": [
+   {
+    "intent": [
+     "goal",
+     "explore"
+    ],
+    "len": [
+     "long"
+    ]
+   },
+   {
+    "intent": [
+     "goal",
+     "explore"
+    ],
+    "len": [
+     "file"
+    ],
+    "opts": [
+     "o5",
+     "o6"
+    ]
+   },
+   {
+    "intent": [
+     "goal",
+     "explore"
+    ],
+    "len": [
+     "short"
+    ],
+    "opts": [
+     "o6"
+    ]
+   }
+  ],
+  "el-drop": [
+   {
+    "intent": [
+     "goal",
+     "explore"
+    ],
+    "len": [
+     "file"
+    ],
+    "opts": [
+     "o0",
+     "o3"
+    ]
+   }
+  ],
+  "d-form": [
+   {
+    "price": [
+     "closed"
+    ]
+   }
+  ],
+  "d-pricing": [
+   {
+    "price": [
+     "open"
+    ],
+    "plans": [
+     "few"
+    ]
+   }
+  ],
+  "d-pricebar": [
+   {
+    "price": [
+     "open"
+    ],
+    "plans": [
+     "one"
+    ]
+   }
+  ],
+  "d-quiz": [
+   {
+    "intent": [
+     "open"
+    ]
+   }
+  ],
+  "el-list": [
+   {
+    "act": [
+     "find"
+    ],
+    "axes": [
+     "one"
+    ]
+   }
+  ],
+  "d-store": [
+   {
+    "act": [
+     "narrow"
+    ]
+   }
+  ],
+  "sh-bulkbar": [
+   {
+    "act": [
+     "bulk"
+    ]
+   }
+  ],
+  "ss-addbatch": [
+   {
+    "act": [
+     "group"
+    ]
+   }
+  ],
+  "st-list": [
+   {
+    "act": [
+     "exp"
+    ]
+   }
+  ],
+  "gh-zero": [
+   {
+    "act": [
+     "clear"
+    ]
+   }
+  ],
+  "d-glossary": [
+   {
+    "act": [
+     "lookup"
+    ]
+   }
+  ],
+  "ss-status": [
+   {
+    "axes": [
+     "nest"
+    ]
+   }
+  ],
+  "ss-matrix": [
+   {
+    "axes": [
+     "cross"
+    ]
+   }
+  ],
+  "no-views": [
+   {
+    "axes": [
+     "fmt"
+    ]
+   }
+  ],
+  "gh-query": [
+   {
+    "expert": [
+     "power"
+    ],
+    "act": [
+     "find",
+     "narrow"
+    ]
+   }
+  ],
+  "st-drawer": [
+   {
+    "dflow": [
+     "back"
+    ]
+   }
+  ],
+  "ln-split": [
+   {
+    "dflow": [
+     "next"
+    ]
+   }
+  ],
+  "ln-triage": [
+   {
+    "dflow": [
+     "decide"
+    ]
+   }
+  ],
+  "ln-inbox": [
+   {
+    "dflow": [
+     "next",
+     "decide"
+    ],
+    "expert": [
+     "power"
+    ]
+   }
+  ],
+  "sh-progress": [
+   {
+    "jkind": [
+     "progress"
+    ]
+   }
+  ],
+  "sh-batch": [
+   {
+    "jkind": [
+     "steps"
+    ]
+   }
+  ],
+  "ss-pick": [
+   {
+    "jkind": [
+     "confirm"
+    ]
+   }
+  ],
+  "vc-runs": [
+   {
+    "jkind": [
+     "status"
+    ]
+   }
+  ],
+  "d-stats": [
+   {
+    "mkind": [
+     "trust"
+    ]
+   }
+  ],
+  "st-today": [
+   {
+    "mkind": [
+     "today"
+    ]
+   }
+  ],
+  "st-kpi": [
+   {
+    "mkind": [
+     "overview"
+    ]
+   }
+  ],
+  "st-todo": [
+   {
+    "mkind": [
+     "action"
+    ]
+   }
+  ],
+  "vc-meter": [
+   {
+    "mkind": [
+     "limit"
+    ]
+   }
+  ],
+  "el-side": [
+   {
+    "nkind": [
+     "many"
+    ]
+   }
+  ],
+  "el-head": [
+   {
+    "nkind": [
+     "find"
+    ]
+   }
+  ],
+  "d-nav": [
+   {
+    "nkind": [
+     "site"
+    ]
+   }
+  ],
+  "d-mnav": [
+   {
+    "nkind": [
+     "phone"
+    ]
+   }
+  ],
+  "st-firstrun": [
+   {
+    "fkind": [
+     "empty"
+    ]
+   }
+  ],
+  "st-setup": [
+   {
+    "fkind": [
+     "setup"
+    ]
+   }
+  ],
+  "vc-skeleton": [
+   {
+    "fkind": [
+     "wait"
+    ]
+   }
+  ],
+  "d-hero": [
+   {
+    "ikind": [
+     "promise"
+    ]
+   }
+  ],
+  "d-logos": [
+   {
+    "ikind": [
+     "clients"
+    ]
+   }
+  ],
+  "d-rows": [
+   {
+    "ikind": [
+     "services"
+    ]
+   }
+  ],
+  "d-cases": [
+   {
+    "ikind": [
+     "cases"
+    ]
+   }
+  ],
+  "d-steps": [
+   {
+    "ikind": [
+     "process"
+    ]
+   }
+  ],
+  "d-graph": [
+   {
+    "ikind": [
+     "how"
+    ]
+   }
+  ],
+  "d-board": [
+   {
+    "ikind": [
+     "demo"
+    ]
+   }
+  ]
+ },
+ "paired": {
+  "gen": [
+   [
+    "sh-progress",
+    {
+     "time": [
+      "async"
+     ]
+    },
+    "Background jobs need progress and failures shown apart"
+   ],
+   [
+    "vc-skeleton",
+    {
+     "time": [
+      "sec"
+     ]
+    },
+    "A few seconds of waiting gets a skeleton in the result area"
+   ],
+   [
+    "st-firstrun",
+    {},
+    "The first screen when there are no results yet"
+   ]
+  ],
+  "convert": [
+   [
+    "d-faq",
+    {},
+    "Answers the last questions before signing up or paying"
+   ],
+   [
+    "d-chat",
+    {
+     "intent": [
+      "open"
+     ]
+    },
+    "An entry point for people who don't know where to go"
+   ],
+   [
+    "d-pricebar",
+    {
+     "plans": [
+      "one"
+     ]
+    },
+    "On a long page, keeps price and button in view"
+   ]
+  ],
+  "list": [
+   [
+    "vc-suggest",
+    {
+     "act": [
+      "find",
+      "narrow"
+     ]
+    },
+    "Common filters laid out in advance"
+   ],
+   [
+    "vc-skeleton",
+    {},
+    "While the list loads"
+   ],
+   [
+    "st-drawer",
+    {
+     "act": [
+      "find",
+      "narrow"
+     ]
+    },
+    "Detail of the picked record next to the list"
+   ],
+   [
+    "sh-progress",
+    {
+     "act": [
+      "bulk"
+     ]
+    },
+    "After a bulk action, failed rows set apart"
+   ]
+  ],
+  "detail": [
+   [
+    "vc-skeleton",
+    {},
+    "While the detail loads"
+   ]
+  ],
+  "job": [
+   [
+    "sh-bulkbar",
+    {},
+    "Where the records to process are picked"
+   ],
+   [
+    "vc-runs",
+    {
+     "jkind": [
+      "progress",
+      "steps"
+     ]
+    },
+    "Where finished jobs can be checked again"
+   ]
+  ],
+  "metric": [
+   [
+    "st-todo",
+    {
+     "mkind": [
+      "today",
+      "overview",
+      "limit"
+     ]
+    },
+    "Only the numbers that need action, set apart"
+   ]
+  ],
+  "nav": [
+   [
+    "el-head",
+    {
+     "nkind": [
+      "many"
+     ]
+    },
+    "With many screens, add search by name"
+   ],
+   [
+    "d-mnav",
+    {
+     "nkind": [
+      "site"
+     ]
+    },
+    "Menu for narrow screens"
+   ]
+  ],
+  "first": [],
+  "intro": [
+   [
+    "d-hero",
+    {},
+    "The start of an intro page"
+   ]
+  ]
+ },
+ "patterns": [
+  {
+   "id": "el-home",
+   "task": "gen",
+   "name": "Prompt bar + Quick actions",
+   "source": "ElevenLabs",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#el-home",
+   "why": "With 14 features to choose from, first-time users stall. One input line becomes the entry to every feature",
+   "evidence": "Has a counterexample"
+  },
+  {
+   "id": "el-cards",
+   "task": "gen",
+   "name": "Choice cards",
+   "source": "elevenlabs.io",
+   "onBoard": false,
+   "code": "",
+   "why": "Each mode needs different input, so one input field can't hold them all",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "el-prompt",
+   "task": "gen",
+   "name": "Prompt bar",
+   "source": "elevenlabs.io",
+   "onBoard": false,
+   "code": "",
+   "why": "With 5 options or fewer, they fit as chips inside the input line",
+   "evidence": "Has a counterexample"
+  },
+  {
+   "id": "el-editor",
+   "task": "gen",
+   "name": "Editor + Settings panel",
+   "source": "ElevenLabs",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#el-editor",
+   "why": "7 options don't fit inside an input line. In the same product, features with 3 to 5 options keep them in the line",
+   "evidence": "Has a counterexample"
+  },
+  {
+   "id": "el-drop",
+   "task": "gen",
+   "name": "Multi-source dropzone",
+   "source": "ElevenLabs",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#el-drop",
+   "why": "There are several ways in (file, URL, recording), so the input buttons sit together in one area",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-form",
+   "task": "convert",
+   "name": "Lead form",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "The price isn't fixed, so there's no checkout button. Getting contact details is the conversion",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-pricing",
+   "task": "convert",
+   "name": "Pricing table",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "Plans sit side by side at the same height so price and features compare at a glance",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "d-pricebar",
+   "task": "convert",
+   "name": "Sticky CTA bar",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "On a long page the price and the sign-up button stay visible wherever you are reading",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "d-quiz",
+   "task": "convert",
+   "name": "Step form",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "One question per screen lowers the effort to start",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "el-list",
+   "task": "list",
+   "name": "Filterable list",
+   "source": "ElevenLabs",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#el-list",
+   "why": "Search sits on top and filters are added when needed, so the default screen stays simple",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-store",
+   "task": "list",
+   "name": "Product list + filters",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "With many attributes, grouped checkboxes stay open on the left",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "sh-bulkbar",
+   "task": "list",
+   "name": "Bulk action bar",
+   "source": "Shopify",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#sh-bulkbar",
+   "why": "The selected count and the available actions replace the header row. The user doesn't leave the list",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "ss-addbatch",
+   "task": "list",
+   "name": "Add-to-group popover",
+   "source": "ShipStation",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#ss-addbatch",
+   "why": "A small popover picks the group right where you selected, so the screen doesn't change",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "st-list",
+   "task": "list",
+   "name": "Data table + Export",
+   "source": "Stripe",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#st-list",
+   "why": "Export sits right of the title and exports exactly the filtered result",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "gh-zero",
+   "task": "list",
+   "name": "Saved views + Inbox zero",
+   "source": "GitHub",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#gh-zero",
+   "why": "Frequent conditions are saved and open in one click",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-glossary",
+   "task": "list",
+   "name": "Glossary",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "Search and categories on top, and each row shows only the term and a one-line meaning",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "ss-status",
+   "task": "list",
+   "name": "Status tree with counts",
+   "source": "ShipStation",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#ss-status",
+   "why": "Status is the menu row, and opening it shows the second dimension inside, so the order of the two is visible",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "ss-matrix",
+   "task": "list",
+   "name": "Matrix with flags",
+   "source": "ShipStation",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#ss-matrix",
+   "why": "Two dimensions become rows and columns, so every combination is on one sheet",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "no-views",
+   "task": "list",
+   "name": "View switcher",
+   "source": "Notion",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#no-views",
+   "why": "The data stays one set and only the view changes, so a record is the same in every view",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "gh-query",
+   "task": "list",
+   "name": "Query bar + filters",
+   "source": "GitHub",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#gh-query",
+   "why": "Text search and filter buttons share one state, so either way gives the same result",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "st-drawer",
+   "task": "detail",
+   "name": "Side drawer",
+   "source": "Stripe",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#st-drawer",
+   "why": "It opens next to the list without moving it, so you don't lose your place",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "ln-split",
+   "task": "detail",
+   "name": "List + detail",
+   "source": "Linear",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#ln-split",
+   "why": "List on the left and detail on the right, so switching records doesn't change the screen",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "ln-triage",
+   "task": "detail",
+   "name": "Decision card",
+   "source": "Linear",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#ln-triage",
+   "why": "One record at a time, large, so the user reads all the evidence and then decides",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "ln-inbox",
+   "task": "detail",
+   "name": "Triage inbox",
+   "source": "Linear",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#ln-inbox",
+   "why": "Split into priority and other, so what to look at first is narrowed",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "sh-progress",
+   "task": "job",
+   "name": "Bulk progress + Failures",
+   "source": "Shopify",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#sh-progress",
+   "why": "Progress shown as a count tells how much is left",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "sh-batch",
+   "task": "job",
+   "name": "Batch workflow",
+   "source": "Shopify",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#sh-batch",
+   "why": "Steps move by batch, not by record, so the same action happens once",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "ss-pick",
+   "task": "job",
+   "name": "Auto-split preview",
+   "source": "ShipStation",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#ss-pick",
+   "why": "Counts per branch appear before running, so the result is predictable",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "vc-runs",
+   "task": "job",
+   "name": "Job status list",
+   "source": "Vercel",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#vc-runs",
+   "why": "One job per row with status and duration, so a stuck job is easy to find",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-stats",
+   "task": "metric",
+   "name": "KPI figures",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "The number is largest and unit and label are small, so the number is read first",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "st-today",
+   "task": "metric",
+   "name": "Today vs yesterday",
+   "source": "Stripe",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#st-today",
+   "why": "Today's number sits next to its comparison in the same format",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "st-kpi",
+   "task": "metric",
+   "name": "KPI strip",
+   "source": "Stripe",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#st-kpi",
+   "why": "Period and comparison controls sit in one row on top and apply to every number",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "st-todo",
+   "task": "metric",
+   "name": "Action-needed list",
+   "source": "Stripe",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#st-todo",
+   "why": "Only what needs action is gathered, so the to-do is found right on the metrics screen",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "vc-meter",
+   "task": "metric",
+   "name": "Usage meter",
+   "source": "Vercel",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#vc-meter",
+   "why": "Usage and limit are written on one line",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "el-side",
+   "task": "nav",
+   "name": "Collapsible sidebar",
+   "source": "ElevenLabs",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#el-side",
+   "why": "Always visible on the left, so any screen is one click away",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "el-head",
+   "task": "nav",
+   "name": "Top bar + Command search",
+   "source": "ElevenLabs",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#el-head",
+   "why": "Search in the middle of the top bar, so any screen is reachable by name",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-nav",
+   "task": "nav",
+   "name": "Mega menu",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "All sections in one row, and each opens its sub-pages with descriptions",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-mnav",
+   "task": "nav",
+   "name": "Mobile navigation",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "The header keeps only the main button and the menu button, and the menu opens full screen",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "st-firstrun",
+   "task": "first",
+   "name": "First-run empty state",
+   "source": "Stripe",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#st-firstrun",
+   "why": "Instead of an empty table, one start button and three paths show the next step",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "st-setup",
+   "task": "first",
+   "name": "Floating setup guide",
+   "source": "Stripe",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#st-setup",
+   "why": "It floats in a corner and doesn't block the work in progress",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "vc-skeleton",
+   "task": "first",
+   "name": "Skeleton rows",
+   "source": "Vercel",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#vc-skeleton",
+   "why": "Grey rows in the shape of the result show the screen hasn't frozen",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-hero",
+   "task": "intro",
+   "name": "Hero section",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "One headline carries the promise and the description and buttons sit to the right, so reading ends in one pass left to right",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-logos",
+   "task": "intro",
+   "name": "Client logo wall",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "Names alone are proof, so only logos in a grid, with no copy",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "d-rows",
+   "task": "intro",
+   "name": "Service list",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "Each row puts name, client quote, description and proof side by side, so services compare in the same spot",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "d-cases",
+   "task": "intro",
+   "name": "Case study cards",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "One case per card, with client and role in the same spot below",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-steps",
+   "task": "intro",
+   "name": "Process steps",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "Steps sit as equal-width columns, so the whole length is visible at once",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-graph",
+   "task": "intro",
+   "name": "Interactive diagram",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "Relations that take long to explain in text sit on one sheet as cards and links",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "d-board",
+   "task": "intro",
+   "name": "Kanban board",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "A board like the real product shows work moving across columns without explanation",
+   "evidence": "Inferred from observation"
+  },
+  {
+   "id": "d-faq",
+   "task": "convert",
+   "name": "FAQ accordion",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "Content most people don't read in full is folded to shorten the page",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "d-chat",
+   "task": "convert",
+   "name": "Chat widget",
+   "source": "qjc.app",
+   "onBoard": false,
+   "code": "",
+   "why": "Four topic buttons come first, so people start without typing a question",
+   "evidence": "Backed by a design system"
+  },
+  {
+   "id": "vc-suggest",
+   "task": "list",
+   "name": "Suggested filters",
+   "source": "Vercel",
+   "onBoard": true,
+   "code": "https://juyeonsong.dev/ui/#vc-suggest",
+   "why": "Common filters are laid out dimmed and turn on with one click",
+   "evidence": "Backed by a design system"
+  }
+ ]
+}

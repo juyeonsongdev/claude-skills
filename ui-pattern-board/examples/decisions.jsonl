@@ -1,0 +1,1 @@
+{"date":"2026-12-05","project":"Logistics ERP","screen":"Logistics > Order list > Order detail","feature":"Open an order's detail and go back to the list","task":"detail","ans":{"dflow":"back","expert":"power"},"recommended":["st-drawer"],"chosen":{"id":"","name":"Center modal"},"reason":"A side drawer narrows the list, and order detail needs wide line items.","same":false}

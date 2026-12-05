@@ -1,0 +1,12 @@
+{
+ "title": "Order list",
+ "features": [
+  { "name": "Select several orders and ship them at once", "screen": "Logistics > Order list", "task": "list", "ans": { "act": "bulk", "axes": "one", "expert": "power" } },
+  { "name": "See each customer's orders by stage", "screen": "Logistics > Order list", "task": "list", "ans": { "act": "find", "axes": "cross", "expert": "power" } },
+  { "name": "Show only orders that need a check", "screen": "Logistics > Order list", "task": "list", "ans": { "act": "narrow", "axes": "one", "expert": "power" } },
+  { "name": "Work through every order that needs a check", "screen": "Logistics > Order list", "task": "list", "ans": { "act": "clear", "axes": "one", "expert": "power" } },
+  { "name": "Open an order's detail and go back to the list", "screen": "Logistics > Order list > Order detail", "task": "detail", "ans": { "dflow": "back", "expert": "power" } },
+  { "name": "Track a bulk invoice upload and its failures", "screen": "Logistics > Order list", "task": "job", "ans": { "jkind": "progress" } },
+  { "name": "While the list is loading", "screen": "Logistics > Order list", "task": "first", "ans": { "fkind": "wait" } }
+ ]
+}

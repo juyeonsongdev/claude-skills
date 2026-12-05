@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order list UI pattern recommendations</title>
+<!-- ui-pattern-board skill output -->
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#0F1115;--sub:#5C6170;--mute:#8A8F98;--line:#E6E8EC;--ac:#2559F4}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0D14;--ink:#EEF0F5;--sub:#AEB4C6;--mute:#8A90A2;--line:#262B3D;--ac:#7D9BFF}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Pretendard,sans-serif;word-break:keep-all;overflow-x:hidden}
+.pg{max-width:1440px;margin:0 auto;padding:48px clamp(16px,5vw,72px) 64px}
+.hd small{display:block;font:500 14px/1 Pretendard,sans-serif;color:var(--mute);margin-bottom:12px}
+.hd h1{margin:0;font:600 clamp(22px,3vw,32px)/1.3 Pretendard,sans-serif;letter-spacing:-.03em}
+.hd p{margin:10px 0 0;font-size:15px;line-height:1.6;color:var(--sub)}
+.fit{margin-top:28px;width:100%;overflow:hidden;border-radius:16px}
+.cv{position:relative;width:1296px;overflow:hidden;background:#0E1120;background-image:radial-gradient(#1E2336 1px,transparent 1px);background-size:20px 20px;color:#E6E8EE;transform-origin:0 0}
+.cv svg.ed{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ed path{fill:none;stroke:#3F4660;stroke-width:1.5}.ed path.ac{stroke:#2559F4}.ed path.dash{stroke-dasharray:5 5}
+.lab{position:absolute;transform:translate(-50%,-50%);font:500 12px/1 Pretendard,sans-serif;color:#8A90A2;background:#0E1120;padding:3px 4px;white-space:nowrap}.lab.ac{color:#7D9BFF}
+.colh{position:absolute;top:16px;font:500 12px/1 Pretendard,sans-serif;color:#6E7590;white-space:nowrap}.colh b{color:#AEB4C6;font-weight:600}
+.big{position:absolute;width:88px;height:88px;border-radius:20px;background:#1A1E2E;border:1.5px solid #2E3550;display:flex;align-items:center;justify-content:center}
+.big.ac{border-color:#2559F4;box-shadow:0 0 0 4px rgba(37,89,244,.14)}
+.big svg{width:38px;height:38px;stroke:#C9CEDC;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.big.ac svg{stroke:#7D9BFF}
+.bigt{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.bigt b{display:block;font:600 14px/1.3 Pretendard,sans-serif;color:#F2F3F7}.bigt span{display:block;font:400 12px/1.4 Pretendard,sans-serif;color:#8A90A2}
+.tag{position:absolute;font:600 12px/1 Pretendard,sans-serif;color:#8A90A2;letter-spacing:.04em}
+.nd{position:absolute;border-radius:12px;background:#1A1E2E;border:1px solid #2A3047;display:flex;align-items:center;gap:10px;padding:0 12px;text-decoration:none;color:inherit}
+.nd i{flex:none;width:28px;height:28px;border-radius:8px;background:#242A3F;display:flex;align-items:center;justify-content:center}
+.nd i svg{width:16px;height:16px;stroke:#AEB4C6;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nd .tx{min-width:0;display:flex;flex-direction:column;gap:3px}
+.nd .tx small{font:400 12px/1.2 Pretendard,sans-serif;color:#8A90A2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd .tx b{font:600 13px/1.3 Pretendard,sans-serif;color:#EEF0F5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nd.res{border-color:#2559F4;background:#151B33}.nd.res i{background:#1D2A5C}.nd.res i svg{stroke:#7D9BFF}
+.nd.mute{border-color:#2A3047;background:#1A1E2E}.nd.mute i{background:#242A3F}.nd.mute i svg{stroke:#AEB4C6}
+.nd.off{border-style:dashed;background:transparent}
+a.nd:hover{border-color:#7D9BFF}
+.hdl{position:absolute;width:9px;height:9px;border-radius:50%;background:#0E1120;border:1.5px solid #59607A;transform:translate(-50%,-50%)}.hdl.ac{border-color:#2559F4}
+.ft{position:absolute;left:24px;bottom:18px;display:flex;gap:16px;font:500 12px/1 Pretendard,sans-serif;color:#8A90A2}.ft a{color:#AEB4C6;text-underline-offset:3px}
+h2{margin:48px 0 16px;font:600 20px/1.3 Pretendard,sans-serif;letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
+thead th{text-align:left;font:500 12px/1 Pretendard,sans-serif;color:var(--mute);padding:0 12px 10px;border-bottom:1px solid var(--line)}
+tbody th,tbody td{text-align:left;vertical-align:top;padding:16px 12px;border-bottom:1px solid var(--line)}
+tbody th{font-weight:600;width:20%}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.cd{gap:4px;color:var(--sub)}.cd b{color:var(--ink);font-weight:600}
+.pt li{display:flex;flex-direction:column;gap:2px}
+.pt b{font-weight:600}.svc{font-size:12px;color:var(--mute)}.why{color:var(--sub)}.ev{font-size:12px;color:var(--mute)}
+.pt a{color:var(--ac);font-size:13px;font-weight:500;text-underline-offset:3px}
+.sub{color:var(--mute)}.sub b{font-weight:500}
+.nob{font-style:normal;font-size:13px;color:var(--mute)}
+@media (max-width:760px){
+  thead{display:none}table,tbody,tr,th,td{display:block;width:auto}
+  tbody tr{border-bottom:1px solid var(--line);padding:16px 0}
+  tbody th,tbody td{border:0;padding:4px 0;width:auto}
+  tbody th{font-size:16px}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin:8px 0 4px}
+}
+</style>
+</head>
+<body>
+<main class="pg">
+  <header class="hd"><small>UI pattern recommendations</small><h1>Order list: 8 patterns for 7 features</h1>
+  <p>29 of the 47 rules have component code on the board. Of the 10 patterns here, 9 link to code, and 1 is not on the board yet.</p></header>
+  <div class="fit" id="fit"><div class="cv" id="cv"><svg class="ed" id="ed"></svg>
+    <div class="ft"><a href="https://juyeonsong.dev/ui/" target="_blank" rel="noopener">UI Pattern Board</a><span>ui-pattern-board skill</span></div></div></div>
+  <h2>Recommendations</h2>
+  <table><thead><tr><th>Feature</th><th>Task type</th><th>Decision criteria</th><th>Pattern, reason and code</th></tr></thead><tbody><tr><th scope="row">Select several orders and ship them at once</th><td data-l="Task type">List</td><td data-l="Decision criteria"><ul class="cd"><li>List action: <b>Bulk action</b></li><li>Dimensions: <b>One</b></li><li>Usage frequency: <b>Daily, trained</b></li></ul></td><td data-l="Recommended pattern"><ul class="pt"><li class=""><b>Bulk action bar</b><span class="svc">Shopify</span><span class="why">List action: Bulk action. The selected count and the available actions replace the header row. The user doesn't leave the list</span><span class="ev">Evidence: Backed by a design system</span><a href="https://juyeonsong.dev/ui/#sh-bulkbar" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Skeleton rows</b><span class="svc">Vercel</span><span class="why">Paired pattern. While the list loads</span><a href="https://juyeonsong.dev/ui/#vc-skeleton" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Bulk progress + Failures</b><span class="svc">Shopify</span><span class="why">Paired pattern. After a bulk action, failed rows set apart</span><a href="https://juyeonsong.dev/ui/#sh-progress" target="_blank" rel="noopener">Open component code</a></li></ul></td></tr><tr><th scope="row">See each customer's orders by stage</th><td data-l="Task type">List</td><td data-l="Decision criteria"><ul class="cd"><li>List action: <b>Find one</b></li><li>Dimensions: <b>Two, crossed</b></li><li>Usage frequency: <b>Daily, trained</b></li></ul></td><td data-l="Recommended pattern"><ul class="pt"><li class=""><b>Query bar + filters</b><span class="svc">GitHub</span><span class="why">Usage frequency: Daily, trained, List action: Find one. Text search and filter buttons share one state, so either way gives the same result</span><span class="ev">Evidence: Backed by a design system</span><a href="https://juyeonsong.dev/ui/#gh-query" target="_blank" rel="noopener">Open component code</a></li><li class=""><b>Matrix with flags</b><span class="svc">ShipStation</span><span class="why">Dimensions: Two, crossed. Two dimensions become rows and columns, so every combination is on one sheet</span><span class="ev">Evidence: Inferred from observation</span><a href="https://juyeonsong.dev/ui/#ss-matrix" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Suggested filters</b><span class="svc">Vercel</span><span class="why">Paired pattern. Common filters laid out in advance</span><a href="https://juyeonsong.dev/ui/#vc-suggest" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Skeleton rows</b><span class="svc">Vercel</span><span class="why">Paired pattern. While the list loads</span><a href="https://juyeonsong.dev/ui/#vc-skeleton" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Side drawer</b><span class="svc">Stripe</span><span class="why">Paired pattern. Detail of the picked record next to the list</span><a href="https://juyeonsong.dev/ui/#st-drawer" target="_blank" rel="noopener">Open component code</a></li></ul></td></tr><tr><th scope="row">Show only orders that need a check</th><td data-l="Task type">List</td><td data-l="Decision criteria"><ul class="cd"><li>List action: <b>Narrow by filter</b></li><li>Dimensions: <b>One</b></li><li>Usage frequency: <b>Daily, trained</b></li></ul></td><td data-l="Recommended pattern"><ul class="pt"><li class=""><b>Query bar + filters</b><span class="svc">GitHub</span><span class="why">Usage frequency: Daily, trained, List action: Narrow by filter. Text search and filter buttons share one state, so either way gives the same result</span><span class="ev">Evidence: Backed by a design system</span><a href="https://juyeonsong.dev/ui/#gh-query" target="_blank" rel="noopener">Open component code</a></li><li class=""><b>Product list + filters</b><span class="svc">qjc.app</span><span class="why">List action: Narrow by filter. With many attributes, grouped checkboxes stay open on the left</span><span class="ev">Evidence: Backed by a design system</span><em class="nob">Not on the board</em></li><li class="sub"><b>Suggested filters</b><span class="svc">Vercel</span><span class="why">Paired pattern. Common filters laid out in advance</span><a href="https://juyeonsong.dev/ui/#vc-suggest" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Skeleton rows</b><span class="svc">Vercel</span><span class="why">Paired pattern. While the list loads</span><a href="https://juyeonsong.dev/ui/#vc-skeleton" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Side drawer</b><span class="svc">Stripe</span><span class="why">Paired pattern. Detail of the picked record next to the list</span><a href="https://juyeonsong.dev/ui/#st-drawer" target="_blank" rel="noopener">Open component code</a></li></ul></td></tr><tr><th scope="row">Work through every order that needs a check</th><td data-l="Task type">List</td><td data-l="Decision criteria"><ul class="cd"><li>List action: <b>Clear the queue</b></li><li>Dimensions: <b>One</b></li><li>Usage frequency: <b>Daily, trained</b></li></ul></td><td data-l="Recommended pattern"><ul class="pt"><li class=""><b>Saved views + Inbox zero</b><span class="svc">GitHub</span><span class="why">List action: Clear the queue. Frequent conditions are saved and open in one click</span><span class="ev">Evidence: Backed by a design system</span><a href="https://juyeonsong.dev/ui/#gh-zero" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Skeleton rows</b><span class="svc">Vercel</span><span class="why">Paired pattern. While the list loads</span><a href="https://juyeonsong.dev/ui/#vc-skeleton" target="_blank" rel="noopener">Open component code</a></li></ul></td></tr><tr><th scope="row">Open an order's detail and go back to the list</th><td data-l="Task type">Detail</td><td data-l="Decision criteria"><ul class="cd"><li>After the detail: <b>Back to the list</b></li><li>Usage frequency: <b>Daily, trained</b></li></ul></td><td data-l="Recommended pattern"><ul class="pt"><li class=""><b>Side drawer</b><span class="svc">Stripe</span><span class="why">After the detail: Back to the list. It opens next to the list without moving it, so you don't lose your place</span><span class="ev">Evidence: Backed by a design system</span><a href="https://juyeonsong.dev/ui/#st-drawer" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Skeleton rows</b><span class="svc">Vercel</span><span class="why">Paired pattern. While the detail loads</span><a href="https://juyeonsong.dev/ui/#vc-skeleton" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><span class="why">Past decision (Logistics ERP, 2026-12-05): Side drawer was recommended, Center modal was shipped. A side drawer narrows the list, and order detail needs wide line items.</span></li></ul></td></tr><tr><th scope="row">Track a bulk invoice upload and its failures</th><td data-l="Task type">Batch job</td><td data-l="Decision criteria"><ul class="cd"><li>Job type: <b>Progress and failures</b></li></ul></td><td data-l="Recommended pattern"><ul class="pt"><li class=""><b>Bulk progress + Failures</b><span class="svc">Shopify</span><span class="why">Job type: Progress and failures. Progress shown as a count tells how much is left</span><span class="ev">Evidence: Backed by a design system</span><a href="https://juyeonsong.dev/ui/#sh-progress" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Bulk action bar</b><span class="svc">Shopify</span><span class="why">Paired pattern. Where the records to process are picked</span><a href="https://juyeonsong.dev/ui/#sh-bulkbar" target="_blank" rel="noopener">Open component code</a></li><li class="sub"><b>Job status list</b><span class="svc">Vercel</span><span class="why">Paired pattern. Where finished jobs can be checked again</span><a href="https://juyeonsong.dev/ui/#vc-runs" target="_blank" rel="noopener">Open component code</a></li></ul></td></tr><tr><th scope="row">While the list is loading</th><td data-l="Task type">First run</td><td data-l="Decision criteria"><ul class="cd"><li>Situation: <b>Loading</b></li></ul></td><td data-l="Recommended pattern"><ul class="pt"><li class=""><b>Skeleton rows</b><span class="svc">Vercel</span><span class="why">Situation: Loading. Grey rows in the shape of the result show the screen hasn't frozen</span><span class="ev">Evidence: Backed by a design system</span><a href="https://juyeonsong.dev/ui/#vc-skeleton" target="_blank" rel="noopener">Open component code</a></li></ul></td></tr></tbody></table>
+</main>
+<script>
+(function(){
+var D={"tasks":[{"id":"list","name":"List","n":4},{"id":"detail","name":"Detail","n":1},{"id":"job","name":"Batch job","n":1},{"id":"first","name":"First run","n":1}],"conds":[{"key":"act=bulk","task":"list","label":"List action","val":"Bulk action"},{"key":"axes=one","task":"list","label":"Dimensions","val":"One"},{"key":"expert=power","task":"list","label":"Usage frequency","val":"Daily, trained"},{"key":"act=find","task":"list","label":"List action","val":"Find one"},{"key":"axes=cross","task":"list","label":"Dimensions","val":"Two, crossed"},{"key":"act=narrow","task":"list","label":"List action","val":"Narrow by filter"},{"key":"act=clear","task":"list","label":"List action","val":"Clear the queue"},{"key":"dflow=back","task":"detail","label":"After the detail","val":"Back to the list"},{"key":"expert=power","task":"detail","label":"Usage frequency","val":"Daily, trained"},{"key":"jkind=progress","task":"job","label":"Job type","val":"Progress and failures"},{"key":"fkind=wait","task":"first","label":"Situation","val":"Loading"}],"res5":[{"main":true,"id":"sh-bulkbar","name":"Bulk action bar","svc":"Shopify","onBoard":true,"url":"https://juyeonsong.dev/ui/#sh-bulkbar","why":["List action: Bulk action"],"reason":"The selected count and the available actions replace the header row. The user doesn't leave the list","ev":"Backed by a design system"},{"main":true,"id":"gh-query","name":"Query bar + filters","svc":"GitHub","onBoard":true,"url":"https://juyeonsong.dev/ui/#gh-query","why":["Usage frequency: Daily, trained","List action: Find one"],"reason":"Text search and filter buttons share one state, so either way gives the same result","ev":"Backed by a design system"},{"main":true,"id":"ss-matrix","name":"Matrix with flags","svc":"ShipStation","onBoard":true,"url":"https://juyeonsong.dev/ui/#ss-matrix","why":["Dimensions: Two, crossed"],"reason":"Two dimensions become rows and columns, so every combination is on one sheet","ev":"Inferred from observation"},{"main":true,"id":"d-store","name":"Product list + filters","svc":"qjc.app","onBoard":false,"url":"","why":["List action: Narrow by filter"],"reason":"With many attributes, grouped checkboxes stay open on the left","ev":"Backed by a design system"},{"main":true,"id":"gh-zero","name":"Saved views + Inbox zero","svc":"GitHub","onBoard":true,"url":"https://juyeonsong.dev/ui/#gh-zero","why":["List action: Clear the queue"],"reason":"Frequent conditions are saved and open in one click","ev":"Backed by a design system"},{"main":true,"id":"st-drawer","name":"Side drawer","svc":"Stripe","onBoard":true,"url":"https://juyeonsong.dev/ui/#st-drawer","why":["After the detail: Back to the list"],"reason":"It opens next to the list without moving it, so you don't lose your place","ev":"Backed by a design system"},{"main":true,"id":"sh-progress","name":"Bulk progress + Failures","svc":"Shopify","onBoard":true,"url":"https://juyeonsong.dev/ui/#sh-progress","why":["Job type: Progress and failures"],"reason":"Progress shown as a count tells how much is left","ev":"Backed by a design system"},{"main":true,"id":"vc-skeleton","name":"Skeleton rows","svc":"Vercel","onBoard":true,"url":"https://juyeonsong.dev/ui/#vc-skeleton","why":["Situation: Loading"],"reason":"Grey rows in the shape of the result show the screen hasn't frozen","ev":"Backed by a design system"},{"main":false,"id":"vc-suggest","name":"Suggested filters","svc":"Vercel","onBoard":true,"url":"https://juyeonsong.dev/ui/#vc-suggest","why":["Common filters laid out in advance"],"reason":""},{"main":false,"id":"vc-runs","name":"Job status list","svc":"Vercel","onBoard":true,"url":"https://juyeonsong.dev/ui/#vc-runs","why":["Where finished jobs can be checked again"],"reason":""}],"nFeat":7,"C":{"tasks":9,"questions":15,"patterns":47,"board":30,"patternsOnBoard":29},"none":[]};
+var cv=document.getElementById("cv"),ed=document.getElementById("ed");
+var IC={doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/>',
+ rule:'<path d="M6 3v6a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v6"/><circle cx="6" cy="3" r="1.5"/><circle cx="18" cy="21" r="1.5"/><path d="M18 3v6"/><circle cx="18" cy="3" r="1.5"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+ code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',none:'<circle cx="12" cy="12" r="9"/><path d="M8 16L16 8"/>',
+ list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',one:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/>',
+ multi:'<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>',wait:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+ bar:'<path d="M4 20V10M10 20V4M16 20v-6"/>',nav:'<path d="M4 6h16M4 12h10M4 18h13"/>',gen:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+ conv:'<path d="M5 12h12M13 6l6 6-6 6"/>',intro:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/>'};
+var TI={list:"list",detail:"one",job:"multi",first:"wait",metric:"bar",nav:"nav",gen:"gen",convert:"conv",intro:"intro"};
+function sv(k){return '<svg viewBox="0 0 24 24">'+(IC[k]||IC.q)+'</svg>';}
+function esc(s){return String(s).replace(/ · /g,", ").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function el(h){var d=document.createElement("div");d.innerHTML=h;var n=d.firstChild;cv.appendChild(n);return n;}
+function hdl(x,y,ac){el('<span class="hdl'+(ac?' ac':'')+'" style="left:'+x+'px;top:'+y+'px"></span>');}
+var P=[];function edge(a,b,c){var mx=(a[0]+b[0])/2;P.push('<path class="'+(c||'')+'" d="M'+a[0]+' '+a[1]+'C'+mx+' '+a[1]+' '+mx+' '+b[1]+' '+b[0]+' '+b[1]+'"/>');}
+function lab(x,y,t,ac){el('<span class="lab'+(ac?' ac':'')+'" style="left:'+x+'px;top:'+y+'px">'+t+'</span>');}
+function colh(x,h){el('<span class="colh" style="left:'+x+'px">'+h+'</span>');}
+function spread(n,top,bot,h){if(!n)return[];if(n===1)return[(top+bot)/2];var g=(bot-top-h)/(n-1);return Array.from({length:n},function(_,i){return top+h/2+i*g;});}
+
+var X1=24,X2=170,W2=150,X3=380,W3=196,X4=636,X5=784,W5=222,X6=1062,W6=210;
+var NMAX=Math.max(D.conds.length,D.res5.length,D.tasks.length,1),H=Math.max(730,52+NMAX*68+60),BOT=H-60,MID=(52+BOT)/2;
+cv.style.height=H+"px";ed.setAttribute("viewBox","0 0 1296 "+H);
+
+el('<span class="tag" style="left:'+X1+'px;top:'+(MID-66)+'px">INPUT</span>');
+el('<div class="big" style="left:'+X1+'px;top:'+(MID-44)+'px">'+sv("doc")+'</div>');
+el('<div class="bigt" style="left:'+(X1+44)+'px;top:'+(MID+54)+'px"><b>Feature spec</b><span>Features '+D.nFeat+'</span></div>');
+var o1=[X1+88,MID];hdl(o1[0],o1[1]);
+
+var h3=56,y3=spread(D.conds.length,52,BOT,h3);
+colh(X3,'Decision criteria <b>'+D.C.questions+' total, '+new Set(D.conds.map(function(c){return c.key.split("=")[0];})).size+' used</b>');
+D.conds.forEach(function(c,i){el('<div class="nd" style="left:'+X3+'px;top:'+(y3[i]-h3/2)+'px;width:'+W3+'px;height:'+h3+'px"><i>'+sv("q")+'</i><span class="tx"><small>'+esc(c.label)+'</small><b>'+esc(c.val)+'</b></span></div>');hdl(X3,y3[i]);hdl(X3+W3,y3[i]);});
+
+var h2=52;colh(X2,'Task types <b>'+D.C.tasks+' total, '+D.tasks.length+' used</b>');
+var y2=spread(D.tasks.length,52,BOT,h2);
+D.tasks.forEach(function(t,i){
+  var ks=[];D.conds.forEach(function(c,k){if(c.task===t.id)ks.push(k);});
+  var y=ks.length?ks.reduce(function(a,k){return a+y3[k];},0)/ks.length:y2[i];
+  el('<div class="nd" style="left:'+X2+'px;top:'+(y-h2/2)+'px;width:'+W2+'px;height:'+h2+'px"><i>'+sv(TI[t.id])+'</i><span class="tx"><b>'+esc(t.name)+'</b><small>Features '+t.n+'</small></span></div>');
+  hdl(X2,y);hdl(X2+W2,y);edge(o1,[X2,y]);ks.forEach(function(k){edge([X2+W2,y],[X3,y3[k]]);});
+});
+lab((o1[0]+X2)/2,MID-14,D.nFeat+" items");
+
+var cx4=X4+44,i4=[X4,MID],o4=[X4+88,MID];
+el('<div class="big ac" style="left:'+X4+'px;top:'+(MID-44)+'px">'+sv("rule")+'</div>');
+el('<div class="bigt" style="left:'+cx4+'px;top:'+(MID+54)+'px"><b>Rule matching</b><span>Patterns '+D.C.patterns+'</span></div>');
+hdl(i4[0],i4[1],1);hdl(o4[0],o4[1],1);
+y3.forEach(function(y){edge([X3+W3,y],i4);});
+if(D.conds.length)lab((X3+W3+X4)/2,MID-14,D.conds.length+" items");
+var bw=196,bh=58,by=Math.max(60,MID-44-150);
+el('<div class="nd" style="left:'+(cx4-bw/2)+'px;top:'+by+'px;width:'+bw+'px;height:'+bh+'px"><i>'+sv("grid")+'</i><span class="tx"><b>UI Pattern Board</b><small>'+D.C.board+' components</small></span></div>');
+hdl(cx4,by+bh);hdl(cx4,MID-44,1);P.push('<path d="M'+cx4+' '+(by+bh)+'V'+(MID-44)+'"/>');
+lab(cx4,(by+bh+MID-44)/2,D.C.patterns+" items");
+
+var h5=52,y5=spread(D.res5.length,52,BOT,h5);
+colh(X5,'Recommended <b>'+D.res5.filter(function(p){return p.main;}).length+'</b> Paired <b>'+D.res5.filter(function(p){return !p.main;}).length+'</b>');
+colh(X6,'<b>OUTPUT</b> Component code');
+D.res5.forEach(function(p,i){var y=y5[i];
+  el('<div class="nd res'+(p.main?'':' mute')+'" style="left:'+X5+'px;top:'+(y-h5/2)+'px;width:'+W5+'px;height:'+h5+'px"><i>'+sv(p.main?"check":"plus")+'</i><span class="tx"><b>'+esc(p.name)+'</b><small>'+esc(p.main?p.svc:"Paired pattern")+'</small></span></div>');
+  hdl(X5,y,1);hdl(X5+W5,y,1);edge(o4,[X5,y],p.main?"ac":"");
+  var out=p.onBoard?'<a class="nd res'+(p.main?'':' mute')+'" href="'+esc(p.url)+'" target="_blank" rel="noopener" style="left:'+X6+'px;top:'+(y-h5/2)+'px;width:'+W6+'px;height:'+h5+'px"><i>'+sv("code")+'</i><span class="tx"><b>ui/#'+esc(p.id)+'</b><small>'+esc(p.svc)+' code</small></span></a>'
+    :'<div class="nd off" style="left:'+X6+'px;top:'+(y-h5/2)+'px;width:'+W6+'px;height:'+h5+'px"><i>'+sv("none")+'</i><span class="tx"><b>Not on the board</b><small>Rule only, no code yet</small></span></div>';
+  el(out);hdl(X6,y,p.onBoard);edge([X5+W5,y],[X6,y],p.onBoard?(p.main?"ac":""):"dash");
+});
+if(D.res5.length)lab((o4[0]+X5)/2,MID-14,D.res5.length+" items",1);
+ed.innerHTML=P.join("");
+function fit(){var f=document.getElementById("fit"),s=Math.min(1,f.clientWidth/1296);cv.style.transform="scale("+s+")";f.style.height=(H*s)+"px";}
+fit();addEventListener("resize",fit);
+})();
+</script>
+</body>
+</html>
