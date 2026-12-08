@@ -8,6 +8,8 @@ How I check a portfolio against postings: [juyeonsong.dev/notes/pd-portfolio-che
 
 How I pick a UI pattern for each feature: [juyeonsong.dev/notes/ui-pattern-skill](https://juyeonsong.dev/notes/ui-pattern-skill/)
 
+How I keep one flow on one UI across list screens: [juyeonsong.dev/notes/state-axis](https://juyeonsong.dev/notes/state-axis/)
+
 | Skill | What it does |
 |---|---|
 | [transcribe-ko](transcribe-ko) | Transcribes a recording on your own machine with faster-whisper. Nothing is uploaded |
@@ -19,6 +21,7 @@ How I pick a UI pattern for each feature: [juyeonsong.dev/notes/ui-pattern-skill
 | [meeting-debrief](meeting-debrief) | Runs the six above in order and writes one report |
 | [pd-portfoliocheck](pd-portfoliocheck) | Checks a product designer portfolio against job postings. Each requirement gets a method, a before and after number and a case panel, or "none" |
 | [ui-pattern-board](ui-pattern-board) | Recommends a UI pattern for each feature in a spec. Asks the questions that change the pattern, matches 47 rules, and links working component code, or says "not on the board" |
+| [state-axis](state-axis) | Keeps one business flow on one UI across every list screen. Asks one question per flow, writes the spec value (stepper, filter chips or neither), and fails screens whose UI does not match or whose columns move on a chip click |
 
 ## Install
 
@@ -26,12 +29,12 @@ Copy the skill folders you want into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/juyeonsongdev/claude-skills.git
-cp -R claude-skills/meeting-* claude-skills/transcribe-ko claude-skills/speaking-delivery claude-skills/fde-check claude-skills/pd-portfoliocheck claude-skills/ui-pattern-board ~/.claude/skills/
+cp -R claude-skills/meeting-* claude-skills/transcribe-ko claude-skills/speaking-delivery claude-skills/fde-check claude-skills/pd-portfoliocheck claude-skills/ui-pattern-board claude-skills/state-axis ~/.claude/skills/
 ```
 
-Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check". For UI patterns, give it a spec or feature list and say "recommend UI patterns".
+Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check". For UI patterns, give it a spec or feature list and say "recommend UI patterns". For list screens, give it the screen URLs and say "check the state axis".
 
-`transcribe-ko` needs Python and `pip install faster-whisper`. `ui-pattern-board` needs Node 18 or later.
+`transcribe-ko` needs Python and `pip install faster-whisper`. `ui-pattern-board` needs Node 18 or later. `state-axis` needs Python and `pip install playwright && playwright install chromium`.
 
 ## License
 

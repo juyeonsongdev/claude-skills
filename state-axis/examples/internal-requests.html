@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Internal requests</title>
+<style>body{font:14px system-ui;margin:32px}nav{display:flex;gap:8px;margin-bottom:16px}nav button{padding:6px 12px;border:1px solid #ccc;background:#fff;border-radius:16px}nav button[aria-current],nav button[aria-selected=true]{background:#111;color:#fff}
+table{border-collapse:collapse;}th,td{padding:8px 12px;border-bottom:1px solid #eee;text-align:left}</style></head><body>
+<h1>Internal requests</h1>
+<nav data-mode="chips" role="tablist"></nav>
+<table><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Qty</th></tr></thead><tbody></tbody></table>
+<script>
+const R=[["A-1001","Northwind Traders","Received",3],["A-1002","Blue Harbor Supply Co.","Confirmed",12],["A-1003","Kim","Sent",1],["A-1004","Lumen","Shipped",40],["A-1005","Orchard and Field Wholesale","Received",7]];
+const nav=document.querySelector('nav'),tb=document.querySelector('tbody'),mode=nav.dataset.mode;
+const S=mode==='steps'?["Received","Confirmed","Sent","Shipped"]:["All","Received","Confirmed","Sent","Shipped"];
+function show(s){tb.innerHTML=R.filter(r=>s==='All'||r[2]===s).map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+ nav.querySelectorAll('button').forEach(b=>{const on=b.dataset.s===s;if(mode==='steps'){on?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');b.dataset.step=''}else b.setAttribute('aria-selected',on)})}
+S.forEach((s,i)=>{const b=document.createElement('button');b.dataset.s=s;b.textContent=(mode==='steps'?(i+1)+'. ':'')+s;if(mode!=='steps')b.setAttribute('role','tab');b.onclick=()=>show(s);nav.appendChild(b)});
+show(S[0]);
+</script></body></html>

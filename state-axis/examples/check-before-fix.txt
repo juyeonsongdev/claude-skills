@@ -1,0 +1,7 @@
+pass 1440 orders.html  g=ordered (meta)  h=0px
+FAIL 1440 exchanges.html  g=declared ordered but no stepper (meta)  h=140px on "All"
+FAIL 1440 internal-requests.html  g=declared ordered but no stepper (meta)  h=140px on "All"
+pass 1024 orders.html  g=ordered (meta)  h=0px
+FAIL 1024 exchanges.html  g=declared ordered but no stepper (meta)  h=140px on "All"
+FAIL 1024 internal-requests.html  g=declared ordered but no stepper (meta)  h=140px on "All"
+Failed 4 of 6
