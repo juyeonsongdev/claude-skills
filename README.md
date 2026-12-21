@@ -12,6 +12,8 @@ How I keep one flow on one UI across list screens: [juyeonsong.dev/notes/state-a
 
 How I stop AI from building the wrong app: [juyeonsong.dev/notes/design-by-asking](https://juyeonsong.dev/notes/design-by-asking/)
 
+How I make AI answer a design question with a decision, not a list: [design-answer](design-answer)
+
 | Skill | What it does |
 |---|---|
 | [transcribe-ko](transcribe-ko) | Transcribes a recording on your own machine with faster-whisper. Nothing is uploaded |
@@ -25,6 +27,7 @@ How I stop AI from building the wrong app: [juyeonsong.dev/notes/design-by-askin
 | [ui-pattern-board](ui-pattern-board) | Recommends a UI pattern for each feature in a spec. Asks the questions that change the pattern, matches 47 rules, and links working component code, or says "not on the board" |
 | [state-axis](state-axis) | Keeps one business flow on one UI across every list screen. Asks one question per flow, writes the spec value (stepper, filter chips or neither), and fails screens whose UI does not match or whose columns move on a chip click |
 | [design-by-asking](design-by-asking) | Hands you the eight questions a developer asks before building, one at a time, filled with your own project. The AI answers each one against its earlier plan and logs which decision changed. Ends with a one-page design.md |
+| [design-answer](design-answer) | Makes the AI answer a design question in eight parts: one bold recommendation, the hardest decision, an options table with the one it picked, what it will not do yet, what it checked and what it did not, a decided table, and one question at the end. `check_answer.py` fails answers that skip a part. Then carries the decision to the end in one GitHub issue |
 
 ## Install
 
@@ -32,10 +35,10 @@ Copy the skill folders you want into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/juyeonsongdev/claude-skills.git
-cp -R claude-skills/meeting-* claude-skills/transcribe-ko claude-skills/speaking-delivery claude-skills/fde-check claude-skills/pd-portfoliocheck claude-skills/ui-pattern-board claude-skills/state-axis claude-skills/design-by-asking ~/.claude/skills/
+cp -R claude-skills/meeting-* claude-skills/transcribe-ko claude-skills/speaking-delivery claude-skills/fde-check claude-skills/pd-portfoliocheck claude-skills/ui-pattern-board claude-skills/state-axis claude-skills/design-by-asking claude-skills/design-answer ~/.claude/skills/
 ```
 
-Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check". For UI patterns, give it a spec or feature list and say "recommend UI patterns". For list screens, give it the screen URLs and say "check the state axis". Before building something new, say "design by asking" and send the questions it hands you.
+Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check". For UI patterns, give it a spec or feature list and say "recommend UI patterns". For list screens, give it the screen URLs and say "check the state axis". Before building something new, say "design by asking" and send the questions it hands you. When you ask how to build something, the `design-answer` shape applies on its own; check a saved answer with `python3 ~/.claude/skills/design-answer/check_answer.py answer.md`.
 
 `transcribe-ko` needs Python and `pip install faster-whisper`. `ui-pattern-board` needs Node 18 or later. `state-axis` needs Python and `pip install playwright && playwright install chromium`.
 
