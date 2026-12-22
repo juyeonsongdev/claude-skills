@@ -30,7 +30,7 @@ def parts(text):
             if not decided_table and rows >= 2:
                 tables += 1
                 after = " ".join(l for l in lines[j:j + 4] if l.strip())
-                if re.search(r"choose|chose|pick|go with|i would|first|second|third|첫째|둘째|셋째|고른|갑니다|가겠|로 간다|택", after, re.I):
+                if re.search(r"choose|chose|pick|go with|i would|first|second|third|첫째|둘째|셋째|고른|고르겠|선택|갑니다|가겠|로 간다|택", after, re.I):
                     chose += 1
             i = j
         else:
@@ -41,7 +41,7 @@ def parts(text):
         errs.append(f"4 options: {tables - chose} table(s) not followed by the chosen option")
     if not re.search(r"not doing|won't do|later|V2|이번에 안 하는|안 하는 것|미루", text, re.I):
         errs.append("5 not doing: missing")
-    if not re.search(r"checked|verified|확인했|본 것", text, re.I) or not re.search(r"needs checking|not checked|unverified|검증이 더 필요|검증 안 된", text, re.I):
+    if not re.search(r"checked|verified|확인했|확인한 것|본 것", text, re.I) or not re.search(r"needs checking|not checked|unverified|검증이 더 필요|검증 안 된|확인하지 않은", text, re.I):
         errs.append("6 checked vs not checked: need both sides")
     if not re.search(r"^\|\s*(item|항목)\s*\|\s*(decision|결정)\s*\|", text, re.I | re.M):
         errs.append("7 decided: missing an `item | decision` table")
