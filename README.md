@@ -1,6 +1,6 @@
-# Claude Code skills for client meetings, portfolios, UI patterns and design questions
+# Claude Code skills for a client project: meeting, design, ui, portfolio
 
-Seven skills I run on every client meeting, and one I run on my product designer portfolio before each application. The meeting skills take a recording or transcript and answer one question about how the meeting went. Every judgement quotes a transcript line with its timestamp, or it is dropped. The portfolio skill matches each job requirement to a number in the portfolio, or marks it none.
+Twelve skills, one per job in a client project. The meeting skills take a recording or transcript and answer one question about how the meeting went. Every judgement quotes a transcript line with its timestamp, or it is dropped. The portfolio skill matches each job requirement to a number in the portfolio, or marks it none.
 
 How I use them on a real 94-minute meeting: [juyeonsong.dev/notes/meeting-skills](https://juyeonsong.dev/notes/meeting-skills/)
 
@@ -14,20 +14,58 @@ How I stop AI from building the wrong app: [juyeonsong.dev/notes/design-by-askin
 
 How I make AI answer a design question with a decision, not a list: [design-answer](design-answer)
 
+Names follow `stage-what-it-does`. Four stages, in the order a client project runs:
+
+```
+meeting  →  design  →  ui  →  portfolio
+```
+
+### 1 meeting: from a recording to what was agreed
+
 | Skill | What it does |
 |---|---|
-| [transcribe-ko](transcribe-ko) | Transcribes a recording on your own machine with faster-whisper. Nothing is uploaded |
+| [meeting-transcribe](meeting-transcribe) | Transcribes a recording on your own machine with faster-whisper. Nothing is uploaded |
 | [meeting-minutes](meeting-minutes) | Writes minutes. A line becomes a decision only when the other side agreed in the recording |
-| [meeting-prep-fit](meeting-prep-fit) | Checks your prep list against what was actually said |
+| [meeting-prep-check](meeting-prep-check) | Checks your prep list against what was actually said |
 | [meeting-followup](meeting-followup) | Pulls action items with owner and due date. Missing ones become questions |
-| [speaking-delivery](speaking-delivery) | Measures talk share and long monologues |
-| [fde-check](fde-check) | Finds moments where you missed the client's need, with the question you could have asked |
+| [meeting-speaking](meeting-speaking) | Measures talk share and long monologues |
+| [meeting-missed-needs](meeting-missed-needs) | Finds moments where you missed the client's need, with the question you could have asked |
 | [meeting-debrief](meeting-debrief) | Runs the six above in order and writes one report |
-| [pd-portfoliocheck](pd-portfoliocheck) | Checks a product designer portfolio against job postings. Each requirement gets a method, a before and after number and a case panel, or "none" |
-| [ui-pattern-board](ui-pattern-board) | Recommends a UI pattern for each feature in a spec. Asks the questions that change the pattern, matches 47 rules, and links working component code, or says "not on the board" |
-| [state-axis](state-axis) | Keeps one business flow on one UI across every list screen. Asks one question per flow, writes the spec value (stepper, filter chips or neither), and fails screens whose UI does not match or whose columns move on a chip click |
-| [design-by-asking](design-by-asking) | Hands you the eight questions a developer asks before building, one at a time, filled with your own project. The AI answers each one against its earlier plan and logs which decision changed. Ends with a one-page design.md that moves into one GitHub issue, where `design-answer` keeps adding decisions |
-| [design-answer](design-answer) | Makes the AI answer a design question in eight parts: one bold recommendation, the hardest decision, an options table with the one it picked, what it will not do yet, what it checked and what it did not, a decided table, and one question at the end. `check_answer.py` fails answers that skip a part. Then carries the decision to the end in one GitHub issue. Starts a new app with `design-by-asking` first; both end in the same issue |
+
+### 2 design: decide before building
+
+| Skill | What it does |
+|---|---|
+| [design-questions](design-questions) | Hands you the eight questions a developer asks before building, one at a time, filled with your own project. The AI answers each one against its earlier plan and logs which decision changed. Ends with a one-page design.md that moves into one GitHub issue, where `design-answer` keeps adding decisions |
+| [design-answer](design-answer) | Makes the AI answer a design question in eight parts: one bold recommendation, the hardest decision, an options table with the one it picked, what it will not do yet, what it checked and what it did not, a decided table, and one question at the end. `check_answer.py` fails answers that skip a part. Then carries the decision to the end in one GitHub issue. Starts a new app with `design-questions` first; both end in the same issue |
+
+### 3 ui: one pattern per feature, one UI per flow
+
+| Skill | What it does |
+|---|---|
+| [ui-pattern](ui-pattern) | Recommends a UI pattern for each feature in a spec. Asks the questions that change the pattern, matches 47 rules, and links working component code, or says "not on the board" |
+| [ui-state-axis](ui-state-axis) | Keeps one business flow on one UI across every list screen. Asks one question per flow, writes the spec value (stepper, filter chips or neither), and fails screens whose UI does not match or whose columns move on a chip click |
+
+### 4 portfolio: show the result
+
+| Skill | What it does |
+|---|---|
+| [portfolio-check](portfolio-check) | Checks a product designer portfolio against job postings. Each requirement gets a method, a before and after number and a case panel, or "none" |
+
+### Renamed on 2026-12-22
+
+Old links to these folders no longer open. Use the new name.
+
+| Old name | New name |
+|---|---|
+| transcribe-ko | meeting-transcribe |
+| meeting-prep-fit | meeting-prep-check |
+| speaking-delivery | meeting-speaking |
+| fde-check | meeting-missed-needs |
+| design-by-asking | design-questions |
+| ui-pattern-board | ui-pattern |
+| state-axis | ui-state-axis |
+| pd-portfoliocheck | portfolio-check |
 
 ## Install
 
@@ -35,12 +73,12 @@ Copy the skill folders you want into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/juyeonsongdev/claude-skills.git
-cp -R claude-skills/meeting-* claude-skills/transcribe-ko claude-skills/speaking-delivery claude-skills/fde-check claude-skills/pd-portfoliocheck claude-skills/ui-pattern-board claude-skills/state-axis claude-skills/design-by-asking claude-skills/design-answer ~/.claude/skills/
+cp -R claude-skills/meeting-* claude-skills/design-* claude-skills/ui-* claude-skills/portfolio-* ~/.claude/skills/
 ```
 
-Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check". For UI patterns, give it a spec or feature list and say "recommend UI patterns". For list screens, give it the screen URLs and say "check the state axis". Before building something new, say "design by asking" and send the questions it hands you. When you ask how to build something, the `design-answer` shape applies on its own; check a saved answer with `python3 ~/.claude/skills/design-answer/check_answer.py answer.md`.
+Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check". For UI patterns, give it a spec or feature list and say "recommend UI patterns". For list screens, give it the screen URLs and say "check the state axis". Before building something new, say "design questions" and send the questions it hands you. When you ask how to build something, the `design-answer` shape applies on its own; check a saved answer with `python3 ~/.claude/skills/design-answer/check_answer.py answer.md`.
 
-`transcribe-ko` needs Python and `pip install faster-whisper`. `ui-pattern-board` needs Node 18 or later. `state-axis` needs Python and `pip install playwright && playwright install chromium`.
+`meeting-transcribe` needs Python and `pip install faster-whisper`. `ui-pattern` needs Node 18 or later. `ui-state-axis` needs Python and `pip install playwright && playwright install chromium`.
 
 ## License
 

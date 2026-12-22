@@ -83,4 +83,4 @@ metadata:
 
 ## 같이 쓰는 스킬
 
-`meeting-debrief` 묶음의 갈래 3이다. 입력은 `meeting-minutes` 회의록이 가장 좋다. `meeting-prep-fit` 의 「새로 나옴」 주제는 이 표 맨 위로 올린다.
+`meeting-debrief` 묶음의 갈래 3이다. 입력은 `meeting-minutes` 회의록이 가장 좋다. `meeting-prep-check` 의 「새로 나옴」 주제는 이 표 맨 위로 올린다.

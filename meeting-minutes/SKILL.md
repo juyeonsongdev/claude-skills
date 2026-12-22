@@ -2,7 +2,7 @@
 name: meeting-minutes
 description: Turn a meeting transcript into minutes. A line becomes a decision only when the other side's agreement is in the recording (agreement words are listed, and "let me think about it" is not one). Discussion is grouped by topic, new facts are sorted into kinds (volume, cycle, owner, tool, exception, constraint) with timestamps, and open items are written as questions. No evaluation. 회의 녹취록으로 회의록을 만든다. 상대의 동의 말이 녹음에 있어야 결정(동의 낱말 목록 · 「검토해 볼게요」는 동의 아님). 논의는 안건별로, 새로 알게 된 사실은 수량 · 주기 · 담당 · 도구 · 예외 · 제약으로 갈라 시각을 붙이고, 미결은 질문 꼴로 쓴다. 평가는 넣지 않는다. 「회의록 만들어」 「무슨 얘기 했는지 정리」 「결정된 거 뽑아」.
 license: MIT
-compatibility: 녹취록은 「[시각] 화자: 말」 꼴. 다른 형식은 transcribe-ko 의 scripts/normalize.py 로 먼저 바꾼다.
+compatibility: 녹취록은 「[시각] 화자: 말」 꼴. 다른 형식은 meeting-transcribe 의 scripts/normalize.py 로 먼저 바꾼다.
 metadata:
   author: Juyeon Song (juyeonsongdev)
   version: "0.2"
@@ -58,7 +58,7 @@ metadata:
 미결 (질문 꼴: 「시범 거래처는 어디인가?」)
 ```
 
-평가 낱말(잘했다 · 아쉽다 · 좋았다)은 넣지 않는다. 그건 `speaking-delivery` · `fde-check` 의 일이다.
+평가 낱말(잘했다 · 아쉽다 · 좋았다)은 넣지 않는다. 그건 `meeting-speaking` · `meeting-missed-needs` 의 일이다.
 
 ## 공통 원칙
 
@@ -68,4 +68,4 @@ metadata:
 
 ## 같이 쓰는 스킬
 
-`meeting-debrief` 묶음의 갈래 4이고, 다른 갈래가 이 회의록 줄을 근거로 쓴다. 할 일은 `meeting-followup`, 준비와 맞춰 보기는 `meeting-prep-fit`.
+`meeting-debrief` 묶음의 갈래 4이고, 다른 갈래가 이 회의록 줄을 근거로 쓴다. 할 일은 `meeting-followup`, 준비와 맞춰 보기는 `meeting-prep-check`.

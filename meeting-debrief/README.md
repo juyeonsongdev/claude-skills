@@ -17,19 +17,19 @@
 
 | 스킬 | 하는 일 |
 |---|---|
-| `transcribe-ko` | 녹음을 이 컴퓨터에서 글로 · 화자 가르기 |
+| `meeting-transcribe` | 녹음을 이 컴퓨터에서 글로 · 화자 가르기 |
 | `meeting-minutes` | 회의록 · 결정 · 사실 · 미결 |
-| `meeting-prep-fit` | 미팅 전 준비 · 미팅 뒤 준비와 실제 대조 |
+| `meeting-prep-check` | 미팅 전 준비 · 미팅 뒤 준비와 실제 대조 |
 | `meeting-followup` | 약속 · 받을 것 · 확인 메시지 초안 |
-| `speaking-delivery` | 말하기 · 군말 · 최장 독백 · 질문 대응 |
-| `fde-check` | 고객 현장 역량 일곱 칸 · 보임 / 안 보임 |
+| `meeting-speaking` | 말하기 · 군말 · 최장 독백 · 질문 대응 |
+| `meeting-missed-needs` | 고객 현장 역량 일곱 칸 · 보임 / 안 보임 |
 
 ## 설치
 
 Claude Code 에서 이 폴더를 `~/.claude/skills/meeting-debrief/` 에 넣는다.
 
 ```bash
-cp -R meeting-debrief transcribe-ko meeting-minutes meeting-prep-fit meeting-followup speaking-delivery fde-check ~/.claude/skills/
+cp -R meeting-debrief meeting-transcribe meeting-minutes meeting-prep-check meeting-followup meeting-speaking meeting-missed-needs ~/.claude/skills/
 ```
 
 ## 사용
@@ -38,10 +38,10 @@ cp -R meeting-debrief transcribe-ko meeting-minutes meeting-prep-fit meeting-fol
 숫자는 스크립트가 센다.
 
 ```bash
-python3 ../speaking-delivery/scripts/transcript_stats.py examples/sample-transcript.txt --me 나
+python3 ../meeting-speaking/scripts/transcript_stats.py examples/sample-transcript.txt --me 나
 ```
 
-말한 비율 · 최장 독백 · 군말(100어절당) · 질문 수(시간당) · 화자 교대를 낸다. 지표 기준과 출처는 `speaking-delivery/SKILL.md`.
+말한 비율 · 최장 독백 · 군말(100어절당) · 질문 수(시간당) · 화자 교대를 낸다. 지표 기준과 출처는 `meeting-speaking/SKILL.md`.
 
 ## 파일
 
