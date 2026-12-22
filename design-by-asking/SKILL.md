@@ -4,7 +4,7 @@ description: Gives a vibe coder the questions a developer asks before building, 
 license: MIT
 metadata:
   author: Juyeon Song (juyeonsongdev)
-  version: "0.1"
+  version: "0.2"
 ---
 
 # design-by-asking
@@ -20,7 +20,7 @@ Do not write code while this runs. Reply in the user's language, including the w
 | Every step | One question to send, filled with the user's project. A blank only for facts the user alone knows |
 | After each answer | One decision log line: `question → before → after` (or "held" with the reason) |
 | Step 7 | A spike list: what to test, the pass criterion, which part of the design waits on it |
-| Step 8 | `design.md`, one page, in this order |
+| Step 8 | `design.md`, one page, in this order, then one GitHub issue that carries it (see step 8) |
 
 `design.md` sections:
 
@@ -100,7 +100,17 @@ Move on when: each unknown has a spike, a pass criterion, and the part of the de
 >
 > 다시 정리해 봐. 정한 것, 첫 버전에서 뺀 것, 실험 기다리는 것. 이유까지 한 장에 적어 줘.
 
-Write `design.md` with the seven sections listed under "What you get". After this the page is the reference. If chat and page disagree, the page wins.
+Write `design.md` with the seven sections listed under "What you get". Then hand it to one GitHub issue, the same way `design-answer` keeps a decision to the end:
+
+| design.md section | Goes to the issue as |
+|---|---|
+| 1 Summary | "Problem" (what it is, for whom) |
+| 2 Architecture, 4 Defaults and failure modes | "Solution" |
+| 3 Decisions, 7 Decision log | One `Decision:` / `Reason:` comment each |
+| 5 Out of scope for v1 | "Not doing now" in "Solution" |
+| 6 Open spikes | Task list, one line per spike with its pass criterion |
+
+After this the issue is the reference, and later decisions are added there as comments. If chat, `design.md` and the issue disagree, the issue wins. No GitHub repo yet: keep `design.md` and move it into the first issue when the repo exists.
 
 ## When to stop
 

@@ -48,6 +48,8 @@ If this answer contradicts something said earlier in the thread, say so in one l
 
 Side problems get their own issue. Only the number goes into this one.
 
+Coming from `design-by-asking`: its step 8 already wrote `design.md` and opened this issue. Start at step 5 and keep adding decisions as comments; do not ask its eight questions again.
+
 ## 3. Check the answer
 
 ```bash
