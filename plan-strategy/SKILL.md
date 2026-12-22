@@ -1,6 +1,6 @@
 ---
 name: plan-strategy
-description: Makes the AI answer a design or "how should we build this" question the way a senior engineer does in a good chat thread, then carries the decision to the end in one GitHub issue. A new project or a first design starts like strategic planning: goal, current state counted from what was opened, three or more candidates, scoring criteria, and the pick. The answer opens with one bold recommendation, names the hardest decision, compares options in a table with criteria, says what it will not do yet, separates what it checked from what it did not, lists decided items and remaining ones, and ends with one question or one next step. check_answer.py fails an answer that skips any of these. Use when a new feature, a restructure or a workflow change is asked for, when the user says "how should we do this", "design this", "설계해", "어떻게 하는 게 좋을까", "구조 잡아줘", or when an AI reply lists options without choosing.
+description: Makes the AI answer a design or "how should we build this" question the way a developer designs a system, then carries the decision to the end in one GitHub issue. A new project or a first design starts like strategic planning: goal, current state counted from what was opened, three or more candidates, scoring criteria, and the pick. The answer opens with one bold recommendation, names the hardest decision, compares options in a table with criteria, says what it will not do yet, separates what it checked from what it did not, lists decided items and remaining ones, and ends with one question or one next step. check_answer.py fails an answer that skips any of these. Use when a new feature, a restructure or a workflow change is asked for, when the user says "how should we do this", "design this", "설계해", "어떻게 하는 게 좋을까", "구조 잡아줘", or when an AI reply lists options without choosing.
 license: MIT
 metadata:
   author: Juyeon Song (juyeonsongdev)
@@ -9,9 +9,7 @@ metadata:
 
 # plan-strategy
 
-I learned this from a friend's ChatGPT thread about building a print agent. The user only described the situation. The reply did the rest: it named the three decisions, called one of them the hardest, compared four approaches in a table, picked one, said what to leave for later, and suggested keeping the design doc in a GitHub issue. Every later decision went into that issue as a comment, and the work shipped behind a switch.
-
-This skill turns that reply into a shape the AI must follow, and the thread into one issue per piece of work.
+A developer does not answer "how should we build this?" with a menu of options. They plan first (goal, current state, candidates, criteria, pick), then decide each open question with a table and a choice, and keep every decision in one GitHub issue until the work ships. This skill makes the AI answer that way.
 
 Reply in the user's language. Do not ask the user to say "design this". A request that adds a feature or changes a structure gets this answer before any code.
 
