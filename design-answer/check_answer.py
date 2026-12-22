@@ -1,9 +1,30 @@
 #!/usr/bin/env python3
 """design-answer check: does a markdown answer follow the eight-part shape?
-usage: python3 check_answer.py answer.md
+usage: python3 check_answer.py [--first] answer.md
+--first: a new project or first design; also requires goal, counted current state, candidates x criteria table
 If the file holds the answer between two `---` lines, only that part is checked.
 exit 0 = pass, 1 = fail. Korean and English keywords both count."""
 import re, sys
+
+def strategy(text):
+    errs = []
+    if not re.search(r"^\W*(S1|goal|목표)\b", text, re.I | re.M):
+        errs.append("S1 goal: missing")
+    m = re.search(r"(current state|현황)(.*?)(\n\s*\n\W*(S3|candidates|후보)|$)", text, re.I | re.S)
+    if not m or not re.search(r"\d", m.group(2)):
+        errs.append("S2 current state: missing or has no counted number")
+    ok = False
+    lines = text.splitlines()
+    for i in range(len(lines) - 1):
+        if lines[i].startswith("|") and re.match(r"^\|\s*:?-{3,}", lines[i + 1]):
+            j = i + 2
+            while j < len(lines) and lines[j].startswith("|"):
+                j += 1
+            if j - (i + 2) >= 3 and lines[i].count("|") - 1 >= 4:
+                ok = True
+    if not ok:
+        errs.append("S3-S5 candidates: need a table with 3+ candidate rows and 3+ criteria columns")
+    return errs
 
 def parts(text):
     lines = [l.rstrip() for l in text.splitlines()]
@@ -53,14 +74,17 @@ def parts(text):
     return errs
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    first = "--first" in args
+    args = [a for a in args if a != "--first"]
+    if len(args) != 1:
         sys.exit(__doc__)
-    text = open(sys.argv[1], encoding="utf-8").read()
+    text = open(args[0], encoding="utf-8").read()
     # an example file may wrap the answer between two `---` lines; check only that part
     cut = [i for i, l in enumerate(text.splitlines()) if l.strip() == "---"]
     if len(cut) >= 2:
         text = "\n".join(text.splitlines()[cut[0] + 1:cut[1]])
-    errs = parts(text)
+    errs = parts(text) + (strategy(text) if first else [])
     for e in errs:
         print("FAIL", e)
     print("PASS" if not errs else f"{len(errs)} problem(s)")

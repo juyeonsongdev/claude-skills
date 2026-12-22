@@ -37,7 +37,7 @@ meeting  →  design  →  ui  →  portfolio
 | Skill | What it does |
 |---|---|
 | [design-questions](design-questions) | Hands you the eight questions a developer asks before building, one at a time, filled with your own project. The AI answers each one against its earlier plan and logs which decision changed. Ends with a one-page design.md that moves into one GitHub issue, where `design-answer` keeps adding decisions |
-| [design-answer](design-answer) | Makes the AI answer a design question in eight parts: one bold recommendation, the hardest decision, an options table with the one it picked, what it will not do yet, what it checked and what it did not, a decided table, and one question at the end. `check_answer.py` fails answers that skip a part. Then carries the decision to the end in one GitHub issue. Starts a new app with `design-questions` first; both end in the same issue |
+| [design-answer](design-answer) | A new project or first design starts like strategic planning: goal, current state counted from what was opened, three or more candidates, criteria, and the pick (`check_answer.py --first`). Then the AI answers in eight parts: one bold recommendation, the hardest decision, an options table with the one it picked, what it will not do yet, what it checked and what it did not, a decided table, and one question at the end. `check_answer.py` fails answers that skip a part. Then carries the decision to the end in one GitHub issue. Starts a new app with `design-questions` first; both end in the same issue |
 
 ### 3 ui: one pattern per feature, one UI per flow
 
