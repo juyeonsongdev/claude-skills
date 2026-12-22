@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""design-answer check: does a markdown answer follow the eight-part shape?
+"""plan-strategy check: does a markdown answer follow the eight-part shape?
 usage: python3 check_answer.py [--first] answer.md
 --first: a new project or first design; also requires goal, counted current state, candidates x criteria table
 If the file holds the answer between two `---` lines, only that part is checked.

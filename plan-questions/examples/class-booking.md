@@ -2,7 +2,7 @@
 
 A test run translated from Korean and shortened. The user was played by a second model that knew only the facts below and gave them only when asked.
 
-**Request:** `/design-questions I run a Pilates studio alone and want a booking app. Design it.`
+**Request:** `/plan-questions I run a Pilates studio alone and want a booking app. Design it.`
 
 | Step | What the question brought out | Decision log |
 |---|---|---|

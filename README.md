@@ -1,4 +1,4 @@
-# Claude Code skills for a client project: meeting, design, ui, portfolio
+# Claude Code skills for a client project: meeting, plan, ui, portfolio
 
 Twelve skills, one per job in a client project. The meeting skills take a recording or transcript and answer one question about how the meeting went. Every judgement quotes a transcript line with its timestamp, or it is dropped. The portfolio skill matches each job requirement to a number in the portfolio, or marks it none.
 
@@ -12,12 +12,12 @@ How I keep one flow on one UI across list screens: [juyeonsong.dev/notes/state-a
 
 How I stop AI from building the wrong app: [juyeonsong.dev/notes/design-by-asking](https://juyeonsong.dev/notes/design-by-asking/)
 
-How I make AI answer a design question with a decision, not a list: [design-answer](design-answer)
+How I make AI plan before building, goal and candidates first, then one decision: [plan-strategy](plan-strategy)
 
 Names follow `stage-what-it-does`. Four stages, in the order a client project runs:
 
 ```
-meeting  →  design  →  ui  →  portfolio
+meeting  →  plan  →  ui  →  portfolio
 ```
 
 ### 1 meeting: from a recording to what was agreed
@@ -32,12 +32,12 @@ meeting  →  design  →  ui  →  portfolio
 | [meeting-missed-needs](meeting-missed-needs) | Finds moments where you missed the client's need, with the question you could have asked |
 | [meeting-debrief](meeting-debrief) | Runs the six above in order and writes one report |
 
-### 2 design: decide before building
+### 2 plan: decide before building
 
 | Skill | What it does |
 |---|---|
-| [design-questions](design-questions) | Hands you the eight questions a developer asks before building, one at a time, filled with your own project. The AI answers each one against its earlier plan and logs which decision changed. Ends with a one-page design.md that moves into one GitHub issue, where `design-answer` keeps adding decisions |
-| [design-answer](design-answer) | A new project or first design starts like strategic planning: goal, current state counted from what was opened, three or more candidates, criteria, and the pick (`check_answer.py --first`). Then the AI answers in eight parts: one bold recommendation, the hardest decision, an options table with the one it picked, what it will not do yet, what it checked and what it did not, a decided table, and one question at the end. `check_answer.py` fails answers that skip a part. Then carries the decision to the end in one GitHub issue. Starts a new app with `design-questions` first; both end in the same issue |
+| [plan-questions](plan-questions) | Hands you the eight questions a developer asks before building, one at a time, filled with your own project. The AI answers each one against its earlier plan and logs which decision changed. Ends with a one-page design.md that moves into one GitHub issue, where `plan-strategy` keeps adding decisions |
+| [plan-strategy](plan-strategy) | A new project or first design starts like strategic planning: goal, current state counted from what was opened, three or more candidates, criteria, and the pick (`check_answer.py --first`). Then the AI answers in eight parts: one bold recommendation, the hardest decision, an options table with the one it picked, what it will not do yet, what it checked and what it did not, a decided table, and one question at the end. `check_answer.py` fails answers that skip a part. Then carries the decision to the end in one GitHub issue. Starts a new app with `plan-questions` first; both end in the same issue |
 
 ### 3 ui: one pattern per feature, one UI per flow
 
@@ -62,8 +62,10 @@ Old links to these folders no longer open. Use the new name.
 | meeting-prep-fit | meeting-prep-check |
 | speaking-delivery | meeting-speaking |
 | fde-check | meeting-missed-needs |
-| design-by-asking | design-questions |
+| design-by-asking | plan-questions |
 | ui-pattern-board | ui-pattern |
+| design-answer | plan-strategy |
+| design-questions | plan-questions |
 | state-axis | ui-state-axis |
 | pd-portfoliocheck | portfolio-check |
 
@@ -73,10 +75,10 @@ Copy the skill folders you want into `~/.claude/skills/`:
 
 ```bash
 git clone https://github.com/juyeonsongdev/claude-skills.git
-cp -R claude-skills/meeting-* claude-skills/design-* claude-skills/ui-* claude-skills/portfolio-* ~/.claude/skills/
+cp -R claude-skills/meeting-* claude-skills/plan-* claude-skills/ui-* claude-skills/portfolio-* ~/.claude/skills/
 ```
 
-Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check". For UI patterns, give it a spec or feature list and say "recommend UI patterns". For list screens, give it the screen URLs and say "check the state axis". Before building something new, say "design questions" and send the questions it hands you. When you ask how to build something, the `design-answer` shape applies on its own; check a saved answer with `python3 ~/.claude/skills/design-answer/check_answer.py answer.md`.
+Then in Claude Code, give it a transcript and say "write the minutes" or "debrief this meeting". For the portfolio, give it posting links and your portfolio URL and say "portfolio check". For UI patterns, give it a spec or feature list and say "recommend UI patterns". For list screens, give it the screen URLs and say "check the state axis". Before building something new, say "plan questions" and send the questions it hands you. When you ask how to build something, the `plan-strategy` shape applies on its own; check a saved answer with `python3 ~/.claude/skills/plan-strategy/check_answer.py answer.md`.
 
 `meeting-transcribe` needs Python and `pip install faster-whisper`. `ui-pattern` needs Node 18 or later. `ui-state-axis` needs Python and `pip install playwright && playwright install chromium`.
 

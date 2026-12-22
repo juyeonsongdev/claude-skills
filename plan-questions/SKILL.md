@@ -1,13 +1,13 @@
 ---
-name: design-questions
-description: Gives a vibe coder the questions a developer asks before building, one at a time, so the user questions the AI's design instead of accepting the first answer. Eight steps: requirements and options, existing assets, constraints, scope cut, definitions and edge cases, failure modes, spike, design doc. Each step hands the user a ready-to-send question filled with their own project, answers it honestly, and logs which decision changed. Use before starting a new app, feature or automation, when an AI plan feels too big, or when the user does not know what to ask. Triggers include "design questions", "design by asking", "what should I ask before building", "question this design", "설계 질문", "뭘 물어봐야 해", "개발자처럼 설계", "이 설계 맞는지 따져 보자".
+name: plan-questions
+description: Gives a vibe coder the questions a developer asks before building, one at a time, so the user questions the AI's design instead of accepting the first answer. Eight steps: requirements and options, existing assets, constraints, scope cut, definitions and edge cases, failure modes, spike, design doc. Each step hands the user a ready-to-send question filled with their own project, answers it honestly, and logs which decision changed. Use before starting a new app, feature or automation, when an AI plan feels too big, or when the user does not know what to ask. Triggers include "plan questions", "design questions", "design by asking", "what should I ask before building", "question this design", "설계 질문", "뭘 물어봐야 해", "개발자처럼 설계", "이 설계 맞는지 따져 보자".
 license: MIT
 metadata:
   author: Juyeon Song (juyeonsongdev)
   version: "0.2"
 ---
 
-# design-questions
+# plan-questions
 
 Most planning skills have the AI interview the user. This one goes the other way: the user asks, and the AI's design has to hold up. You hand over the next question, the user sends it, and you answer it against your own earlier recommendation.
 
@@ -100,7 +100,7 @@ Move on when: each unknown has a spike, a pass criterion, and the part of the de
 >
 > 다시 정리해 봐. 정한 것, 첫 버전에서 뺀 것, 실험 기다리는 것. 이유까지 한 장에 적어 줘.
 
-Write `design.md` with the seven sections listed under "What you get". Then hand it to one GitHub issue, the same way `design-answer` keeps a decision to the end:
+Write `design.md` with the seven sections listed under "What you get". Then hand it to one GitHub issue, the same way `plan-strategy` keeps a decision to the end:
 
 | design.md section | Goes to the issue as |
 |---|---|
