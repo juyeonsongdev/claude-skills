@@ -14,8 +14,8 @@ def parts(text):
         errs.append("1 recommendation: first line must be one bold sentence")
     if re.search(r"\?\*?\*?$", first):
         errs.append("1 recommendation: first line is a question")
-    if not re.search(r"hardest|가장 까다로운", text, re.I):
-        errs.append("3 decisions: mark one decision as hardest (가장 까다로운)")
+    if not re.search(r"hardest|가장 까다로운|가장 어려운", text, re.I):
+        errs.append("3 decisions: mark one decision as hardest (가장 까다로운|가장 어려운)")
     # tables: header row, separator, >=2 data rows, then a choice line
     tables, i = 0, 0
     chose = 0
